@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The hero scene: the Pantheon's coffered dome drawn as a living network.
 // Every crossing on the dome is an agent; gold pulses are messages between them,
 // each one travelling at most three hops, like a delegation chain in Pantheon.

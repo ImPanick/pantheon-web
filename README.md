@@ -5,7 +5,7 @@ It is plain HTML, CSS and JavaScript with no build step, served by Cloudflare as
 static assets. Nothing here talks to a server, sets a cookie or tracks anyone.
 
 ```
-website/
+pantheon-web/
   wrangler.jsonc        Cloudflare config (assets-only Worker named "getpantheon")
   public/               everything that gets served
     index.html          the landing page
@@ -18,15 +18,16 @@ website/
       vendor/           three.js r170 (MIT)
       fonts/            Geist, Geist Mono, Instrument Serif (OFL)
       img/              product screenshots, dark and light
-  (licence texts live in the repo's top-level licenses/ folder)
+  licenses/             licence texts for the fonts and three.js
+  LICENSE               MIT, for the site's own code
 ```
 
 ## Preview locally
 
-Any static server works. From the repo root in PowerShell:
+Any static server works. From the root of this repository in PowerShell:
 
 ```powershell
-cd website\public
+cd public
 python -m http.server 8080
 ```
 
@@ -34,7 +35,6 @@ Then open http://localhost:8080. To run it exactly as Cloudflare will (headers, 
 use Wrangler instead, which needs Node:
 
 ```powershell
-cd website
 npx wrangler dev
 ```
 
@@ -44,10 +44,10 @@ This is a one-time setup in the Cloudflare dashboard. After it, every push to th
 redeploys the site.
 
 1. Open **Workers & Pages** and choose **Create application**.
-2. Pick **GitHub**, sign in if asked, and choose the `ImPanick/pantheon` repository.
+2. Pick **GitHub**, sign in if asked, and choose the `ImPanick/pantheon-web` repository.
 3. Set the Worker name to `getpantheon`. It has to match `name` in `wrangler.jsonc` or the build fails.
-4. In the build settings, set **Root directory** to `website`. Leave **Build command** empty.
-   **Deploy command** stays `npx wrangler deploy`.
+4. In the build settings, leave **Root directory** and **Build command** empty.
+   **Deploy command** stays `npx wrangler deploy`. The production branch is `main`.
 5. Choose **Save and Deploy**. The site comes up on a `*.workers.dev` address first.
 6. In the Worker, go to **Settings**, then **Domains & Routes**, choose **Add**, then **Custom Domain**,
    and enter `getpantheon.ai`. Do the same for `www.getpantheon.ai` if you want it.
@@ -59,7 +59,7 @@ and the same `public` folder would deploy there unchanged.
 
 ## Rules for the copy
 
-- Every claim about Pantheon has to be true of the code on the branch the site deploys from.
+- Every claim about Pantheon has to be true of Pantheon's released code, in `ImPanick/pantheon`.
 - No em dashes. Write it the way you would say it.
 - No inline scripts or styles: `_headers` sets a strict Content Security Policy, and anything inline is blocked.
 - Keep it from reading as machine-made: no small-caps eyebrows over headings, no "not X, it's Y" lines,

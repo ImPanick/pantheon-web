@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // getpantheon.ai page behaviour: the nav's rule once the page moves, the install tabs,
 // and copy buttons that copy commands without their prompts.
 (() => {

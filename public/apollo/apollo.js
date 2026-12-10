@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 (() => {
   // Apollo's orb, ported from Pantheon's static/js/apolloOrb.js and apolloOrbModel.js:
   // the same moods, colours, periods and paint routine, drawn larger for the page.
