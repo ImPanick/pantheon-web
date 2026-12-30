@@ -5,354 +5,595 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pantheon, the AI workspace you host yourself</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Pantheon is a free, open source AI workspace you run on your own hardware, with the models you choose. Your agent gets its own Linux desktop and its own Android phone.">
+<meta name="description" content="Give your AI agent a Linux desktop you can share. Run Pantheon on your own hardware with local or hosted models. Free and open source.">
 <meta name="theme-color" content="#06080e" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06080e" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://getpantheon.ai/">
 <link rel="icon" href="assets/img/pantheon-app-icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pantheon">
 <meta property="og:title" content="Pantheon, the AI workspace you host yourself">
-<meta property="og:description" content="A free, open source AI workspace you run on your own hardware. Your agent gets its own Linux desktop and its own Android phone.">
+<meta property="og:description" content="Give your AI agent a Linux desktop you can share. Run Pantheon on your own hardware with local or hosted models. Free and open source.">
 <meta property="og:url" content="https://getpantheon.ai/">
-<meta property="og:image" content="https://getpantheon.ai/assets/img/workstation-dark.webp">
+<meta property="og:image" content="https://getpantheon.ai/assets/img/oculus.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/continuity.css">
 <script src="assets/site.js" defer></script>
 <script type="module" src="assets/hero.js"></script>
+<script type="module" src="assets/topology.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
 <svg class="sprite" width="0" height="0" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M5.18 12A11 11 0 0 1 26.82 12L25.74 12L16 7.82L6.26 12ZM16 10L30 16L2 16ZM4 18L28 18L28 20L4 20ZM5 20L8 20L8 26L5 26ZM11.33 20L14.33 20L14.33 26L11.33 26ZM17.67 20L20.67 20L20.67 26L17.67 26ZM24 20L27 20L27 26L24 26ZM2 26L30 26L30 28L2 28Z"/></symbol>
   <symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
   <symbol id="arrow" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 10h12m-5-5 5 5-5 5"/></symbol>
   <symbol id="down" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M10 3v11m-5-5 5 5 5-5M4 17h12"/></symbol>
+  <symbol id="ext" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="chev" viewBox="0 0 20 20"><path d="M10 3v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
 </svg>
-
-<header class="nav" id="top">
+<header class="nav night" id="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Pantheon home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Pantheon</span></a>
-    <nav class="nav-links" aria-label="Sections">
+    <nav id="links" aria-label="Sections">
+      <a href="#features">Workspace</a>
+      <a href="#ide">Code IDE</a>
+      <a href="#models">Models</a>
+      <a href="#network">Network</a>
+      <a href="#capabilities">Features</a>
+      <a href="#security">Security</a>
       <a href="#apollo">Apollo</a>
-      <a href="#phone">Phone</a>
-      <a href="#desktop">Desktop</a>
-      <a href="#features">Features</a>
-      <a href="#install">Install</a>
-      <a href="#questions">FAQ</a>
+      <a href="contact/">Contact</a>
     </nav>
-    <div class="nav-cta">
-      <a class="btn btn-ghost btn-sm" href="https://github.com/ImPanick/pantheon"><svg aria-hidden="true"><use href="#gh"/></svg>GitHub</a>
-      <a class="btn btn-sun btn-sm" href="#install">Install</a>
+    <div class="nav-actions">
+      <a class="github" href="https://github.com/ImPanick/pantheon" aria-label="Pantheon on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span>GitHub</span></a>
+      <a class="btn compact" href="#install">Get started <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 8H22M2 16H22"/></svg></button>
     </div>
   </div>
 </header>
-
 <main id="main">
-
-<section class="hero" aria-labelledby="h-hero">
-  <div class="hero-scene" id="scene" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="hero-copy">
-      <p class="news"><a href="#apollo">New: meet Apollo, your own partner inside Pantheon</a></p>
-      <h1 id="h-hero">Pantheon</h1>
-      <p class="what">The AI workspace you host yourself, where your agent gets its own computer. And its own phone.</p>
-      <p class="body">Pantheon runs on your hardware and works with the models you already use, local or hosted. Your agent gets a Linux desktop and an Android phone to work on, right beside the chat. You can watch it work, take over, and hand it back. It's free and open source, and it doesn't phone home.</p>
-      <div class="hero-actions">
-        <a class="btn btn-sun" href="#install"><svg aria-hidden="true"><use href="#down"/></svg>Install Pantheon</a>
-        <a class="btn btn-ghost" href="https://github.com/ImPanick/pantheon"><svg aria-hidden="true"><use href="#gh"/></svg>Source on GitHub</a>
+  <section class="hero night" aria-labelledby="h-hero">
+    <div class="wrap">
+      <div class="copy">
+        <h1 id="h-hero">Give your AI<br><em>a computer.</em></h1>
+        <p>Pantheon gives your AI agent a Linux desktop on your own server. Watch it work in your browser and take over the keyboard whenever you want.</p>
+        <div class="hero-actions">
+          <a class="btn btn-sun" href="#install"><svg aria-hidden="true"><use href="#down"/></svg> Install Pantheon</a>
+          <a class="btn" href="#features">See how it works <svg aria-hidden="true"><use href="#chev"/></svg></a>
+        </div>
+        <p class="fine">Free and open source <span>·</span> <a href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/LICENSE">AGPL-3.0-or-later</a></p>
       </div>
-      <p class="small">AGPL-3.0. Tested on Linux, Windows and macOS, and on Proxmox in Debian LXC containers running Docker.</p>
+      <nav class="map" aria-label="Explore Pantheon" aria-describedby="legend">
+        <div id="scene" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 600px)" srcset="assets/img/oculus-small.webp">
+            <img src="assets/img/oculus.webp" alt="" width="1440" height="1224" fetchpriority="high">
+          </picture>
+        </div>
+        <p id="legend" class="sr-only">Illustration of the workspace. Brighter paths highlight connections between features. No live measurements.</p>
+        <a class="node agents" href="#agents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19v-2a5 5 0 0 1 10 0v2M12 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0M17 6a3 3 0 0 1 0 6m0 2q4 0 4 5"/></svg>Agents</a>
+        <a class="node tools" href="#tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7a6 6 0 0 1-8 7L6 21a2.2 2.2 0 0 1-3-3l7-7a6 6 0 0 1 7-8l-4 4 4 4 4-4Z"/></svg>Tools</a>
+        <a class="node desktop" href="#desktop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3ZM12 17v3m-5 0h10"/></svg>Workstation</a>
+        <a class="node workflows" href="#workflows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v6H3ZM14 14h7v6h-7ZM6 10v5q0 2 2 2h6m3-3V9q0-2-2-2h-5"/></svg>Workflows</a>
+        <a class="node network" href="#network"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6H9ZM2 16h6v5H2Zm14 0h6v5h-6Zm-4-7v4M5 16v-3h14v3"/></svg>Network</a>
+        <a class="node security" href="#deployment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 11l3 3 5-5"/></svg>Deployment</a>
+        <a class="node ide" href="#ide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Code IDE</a>
+        <a class="node models" href="#models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 6-10 6L2 8Zm-10 10 10 6 10-6M2 16l10 6 10-6"/></svg>Models</a>
+        <button id="motion" aria-label="Pause motion" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M5 4h3v12H5zM12 4h3v12h-3z"/><path class="play" d="M5 3v14l12-7z"/></svg></button>
+      </nav>
     </div>
-    <figure class="hero-shot">
-      <div class="shot">
-        <img src="assets/img/android-galaxy-s25-ultra.webp" width="1800" height="1098" alt="Pantheon with the chat on the left, the agent's workstation screen open over it, and a Galaxy S25 Ultra profile running Android 15 on the right with Back, Home, Apps, volume and Sleep keys under it" fetchpriority="high">
-      </div>
-      <figcaption>The chat, the agent's desktop and a Galaxy S25 Ultra running Android 15, side by side in one window.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="section" id="apollo" aria-labelledby="h-apollo">
-  <div class="wrap">
-    <div class="side"><h2 id="h-apollo">Meet Apollo</h2><p>One chat that runs the rest of Pantheon</p></div>
-    <div class="main">
-      <h3 class="headline">A partner you talk to, and a team of agents behind it.</h3>
-      <div class="prose">
-        <p>Apollo is one standing conversation that's yours. Tell it what you need, by text or by voice. It turns that into a task, gives it to a lead agent from a roster of 259, keeps track of everything in flight, and comes back with one line when it's done or when there's a decision only you can make.</p>
-        <p>It remembers what you've settled and what's still open, and it only interrupts when something needs you. When a plan has a hole, it says so. All of it runs on your server, with the models you pick, and what it knows about you stays in Pantheon. Change models next month and Apollo still knows you.</p>
-      </div>
-      <ol class="steps">
-        <li><div><p><b>You say it.</b> "Get the cert renewals sorted before the 30th."</p></div></li>
-        <li><div><p><b>Apollo makes it a task</b> with a state, a next step and a budget.</p></div></li>
-        <li><div><p><b>A lead agent takes it</b> and works it with the team: delegating, asking and sending work for review.</p></div></li>
-        <li><div><p><b>You hear one line.</b> Done, or the one question it's stuck on. Answer it and the work carries on.</p></div></li>
-      </ol>
-      <dl class="rows">
-        <div><dt>Everything in one pane</dt><dd>What's working, what needs you, the agent's desktop and phone, and every task's own chat with its lead.</dd></div>
-        <div><dt>Memory you can read</dt><dd>Every line it knows, with where it came from. Confirm, edit or forget in one tap. A guess stays a guess until you confirm it.</dd></div>
-        <div><dt>Spaces</dt><dd>Keep work and life apart. Airgap a space and nothing goes in or out, and you can pin it to local models only.</dd></div>
-        <div><dt>Briefings</dt><dd>A morning brief, and check-ins that only speak when something changed.</dd></div>
-        <div><dt>Trust it earns</dt><dd>Approve the same kind of action five times in a row and Apollo offers to just handle it from then on. You decide.</dd></div>
-        <div><dt>No surprise bills</dt><dd>Budgets per task on paid API models, under a cap your admin sets. Local models run uncapped.</dd></div>
-      </dl>
-      <p class="more-link"><a href="apollo/">Read the Apollo launch post</a></p>
+  </section>
+  <nav class="night jump" aria-label="Explore the dev build">
+    <div class="wrap">
+      <span>On the dev branch</span>
+      <a href="#ide">Live coding ↘</a>
+      <a href="#intelligence">Phone a Friend ↘</a>
+      <a href="#network">Network automation ↘</a>
+      <a href="#growth">Create an agent ↘</a>
     </div>
-  </div>
-</section>
-
-<section class="section" id="phone" aria-labelledby="h-phone">
-  <div class="wrap">
-    <div class="side"><h2 id="h-phone">The phone</h2><p>Android 15 in Google's own emulator</p></div>
-    <div class="main">
-      <h3 class="headline">When a job needs a phone, Pantheon boots one.</h3>
+  </nav>
+  <section class="night" id="features" aria-labelledby="station-heading">
+    <div class="transfer" aria-hidden="true">
+      <svg viewBox="0 0 1200 132" preserveAspectRatio="none">
+        <path class="wire" d="M952 0C952 94 268 30 268 132"/>
+        <path class="wire" d="M937 0C937 131 248 -12 248 132"/>
+        <path class="wire" d="M967 0C967 58 288 78 288 132"/>
+        <path class="wire" d="M961 0C961 147 253 -8 253 132"/>
+        <path class="wire" d="M941 0C941 47 280 91 280 132"/>
+        <path class="lit" pathLength="100" d="M952 0C952 94 268 30 268 132"/>
+        <path class="pulse" pathLength="100" d="M952 0C952 94 268 30 268 132"/>
+      </svg>
+    </div>
+    <div class="wrap station spread demo" id="desktop">
       <div class="prose">
-        <p>It's Google's Android Emulator running Android 15, sped up by your machine's own hypervisor. Pick a phone, a foldable or a tablet from 19 device profiles. If it isn't installed yet, Pantheon downloads it and sets it up, and the agent drives it the same way you do.</p>
+        <h2 id="station-heading">Share the <em>keyboard.</em></h2>
+        <p>Your checkout button stopped working. Ask the agent to fix it. When it opens the store in Firefox, click “Take over” and try the button yourself.</p>
+        <p>Your files are still there when you start a new chat. Before you try something risky, save a starting point you can roll back to.</p>
+        <a class="textlink" href="#specs">Workstation requirements ↓</a>
       </div>
       <figure>
-        <div class="shot">
-          <img class="shot-d" src="assets/img/devices-dark.webp" width="1440" height="900" alt="Pantheon's device picker: Pixel phones and foldables listed on the left, each with Use this device, and the chosen phone shown switched off on the right" loading="lazy">
-          <img class="shot-l" src="assets/img/devices-light.webp" width="1440" height="900" alt="Pantheon's device picker in the light theme, with phones and foldables listed beside the chosen phone" loading="lazy">
-        </div>
-        <figcaption>The device picker. Phones you haven't used yet are fetched the first time you pick them.</figcaption>
+        <img src="assets/img/monitor.webp" alt="An illustrated Linux workstation and the cursor you share with your agent." width="1000" height="700">
+        <figcaption>
+          <button type="button" data-scene="monitor" data-back="Hand back" hidden>Take over</button>
+          <span aria-live="polite">The agent is testing the store.</span>
+          <template>Now you can try the checkout yourself.</template>
+        </figcaption>
       </figure>
-      <dl class="rows">
-        <div><dt>Everyone gets their own</dt><dd>Each person has their own phone, SDK home and ADB keys. Nobody shares a device.</dd></div>
-        <div><dt>Shared with the agent</dt><dd>The phone sits live next to the chat. Take it over whenever you like and hand it back.</dd></div>
-        <div><dt>It taps what's there</dt><dd>Every screenshot the agent sees comes with numbered marks read from Android's own UI tree, so it taps the real button instead of guessing at pixels.</dd></div>
-        <div><dt>Files go both ways</dt><dd>A USB-style shared folder connects your projects to the phone's Downloads.</dd></div>
-      </dl>
-      <div class="table-wrap">
-        <table>
-          <caption class="sr-only">Where the phone runs</caption>
-          <thead><tr><th scope="col">Host</th><th scope="col">Hypervisor</th><th scope="col">Status</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">macOS on Apple Silicon</th><td>Hypervisor.Framework</td><td class="ok">Tested on real hardware</td></tr>
-            <tr><th scope="row">Windows</th><td>WHPX</td><td class="ok">Tested on real hardware</td></tr>
-            <tr><th scope="row">Linux</th><td>KVM</td><td class="ok">Tested on a multi-node Proxmox cluster, in Debian LXC containers running Docker</td></tr>
-            <tr><th scope="row">No hypervisor</th><td>None</td><td>Falls back to a mobile browser view</td></tr>
-          </tbody>
-        </table>
+    </div>
+  </section>
+  <section class="night collaborative" id="ide" aria-labelledby="code-title">
+    <div class="handoff" aria-hidden="true">
+      <svg viewBox="0 0 1200 156" preserveAspectRatio="none">
+        <g class="stems">
+          <path pathLength="100" d="M273 3C273 112 826 -2 826 152" stroke="#8acaff"/>
+          <path pathLength="100" d="M273 3C273 156 888 -42 888 152" stroke="#ffbd60"/>
+          <path pathLength="100" d="M273 3C273 192 950 -85 950 152" stroke="#b9e0cf"/>
+        </g>
+        <g class="heads">
+          <path pathLength="100" d="M273 3C273 112 826 -2 826 152" stroke="#8acaff"/>
+          <path pathLength="100" d="M273 3C273 156 888 -42 888 152" stroke="#ffbd60"/>
+          <path pathLength="100" d="M273 3C273 192 950 -85 950 152" stroke="#b9e0cf"/>
+        </g>
+      </svg>
+    </div>
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="code-title">Code together,<br><em>in the same file.</em></h2>
+        <p>You’re adding up the cart while an agent works out the tax. A teammate writes the final line. In Pantheon’s shared editor, you can see each other type.</p>
+        <p>Undo just your own edits. Review the agent’s changes and run tests before you commit with Git. You decide who can edit and who can only watch.</p>
+        <a class="textlink" href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/features.md#code">Explore the collaborative IDE ↗</a>
+        <p class="scope">The IDE runs on the dev branch. The single-host install uses main, which doesn’t include it yet.</p>
+      </div>
+      <figure class="editing">
+        <svg viewBox="0 0 720 460" role="img" aria-label="Illustration of two teammates and an agent writing a shared checkout function. Each edit has a named cursor.">
+          <g fill="none" stroke-width="1" stroke="#30465f" aria-hidden="true">
+            <path d="M55 43H665 M55 411H665 M61 26V430 M657 26V430" stroke-dasharray="2 7"/>
+            <path d="M45 43H77M61 27V59M641 43H673M657 27V59M45 411H77M61 395V427M641 411H673M657 395V427" stroke="#83ade4"/>
+          </g>
+          <g font-family="Geist Mono,monospace" font-size="26" fill="#dae4fa">
+            <text x="90" y="115">function total(cart) {</text>
+            <text x="118" y="196" fill="#8acaff">const sum = cart.sum()</text>
+            <text x="118" y="277" fill="#ffbd60">const tax = sum * 0.08</text>
+            <text x="118" y="358" fill="#b9e0cf">return sum + tax</text>
+            <text x="90" y="396">}</text>
+          </g>
+          <g class="writer" transform="translate(466 196)" color="#8acaff"><path d="M0 -26V7L18 -9H2" fill="currentColor" stroke="currentColor" stroke-width="3"/><text x="15" y="18">Maya</text></g>
+          <g class="writer" transform="translate(466 277)" color="#ffbd60"><path d="M0 -26V7M18 -22L29 -11L18 0L7 -11Z" fill="currentColor" stroke="currentColor" stroke-width="3"/><text x="15" y="23">Agent</text></g>
+          <g class="writer" transform="translate(373 358)" color="#b9e0cf"><path d="M0 -26V7L18 -9H2" fill="currentColor" stroke="currentColor" stroke-width="3"/><text x="15" y="18">Sam</text></g>
+        </svg>
+        <figcaption><span>Illustration of a shared edit</span><button type="button" hidden>Replay edits</button></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="paper" id="tools" aria-labelledby="tasks-heading">
+    <div class="wrap assignments">
+      <h2 id="tasks-heading">What can you <em>hand off?</em></h2>
+      <div class="triptych">
+        <article id="documents">
+          <img src="assets/img/pages.webp" alt="" width="1000" height="700" loading="lazy">
+          <h3>Draft a client brief</h3>
+          <p>Turn a week of project notes into a brief for your client. Edit it beside the chat and export it to Word or PDF.</p>
+        </article>
+        <article id="agents">
+          <img src="assets/img/specialists.webp" alt="" width="1000" height="700" loading="lazy">
+          <h3>Get a code review</h3>
+          <p>Type <strong>@</strong> and pick a reviewer from the Code Health team. Each specialist comes with its own instructions and tools. You choose the model.</p>
+        </article>
+        <article id="phone">
+          <img src="assets/img/device.webp" alt="" width="1000" height="700" loading="lazy">
+          <h3>Test a mobile checkout</h3>
+          <p>Does the order form fit a phone screen? Ask the agent to try it in Firefox’s mobile view or on Android 15 with a <a href="#specs">compatible host</a>.</p>
+        </article>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section" id="desktop" aria-labelledby="h-desktop">
-  <div class="wrap">
-    <div class="side"><h2 id="h-desktop">The desktop</h2><p>A Linux machine the agent works on</p></div>
-    <div class="main">
-      <h3 class="headline">For the work that only happens on a screen.</h3>
+  </section>
+  <section class="night" id="workflows" aria-labelledby="flow-heading">
+    <div class="wrap spread demo flow">
       <div class="prose">
-        <p>Most AI tools give a model a chat box and some API calls. Plenty of real work lives somewhere else: a settings page, a web app behind a login, a program that only exists on a phone. People get that done with a screen and a keyboard, and in Pantheon the agent does too.</p>
+        <h2 id="flow-heading">Check the store<br><em>every morning.</em></h2>
+        <p>“Let me know before we open if the site is down.”</p>
+        <p>Tell Workbench what you want to check and when. It drafts a workflow you can walk through without sending a single alert. Turn it on when you’re happy with both outcomes.</p>
+        <a class="textlink" href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/README.md#L81-L87">See what workflows can do ↗</a>
       </div>
       <figure>
-        <div class="shot">
-          <img class="shot-d" src="assets/img/workstation-dark.webp" width="1440" height="900" alt="The agent's chat on the left, where it wrote a web page, listed it in a shell and started a web server, and on the right the live screen of the Ubuntu desktop it did that in, with Take over and Reset beside it" loading="lazy">
-          <img class="shot-l" src="assets/img/workstation-light.webp" width="1440" height="900" alt="The agent's chat beside the live screen of its Ubuntu desktop, in the light theme" loading="lazy">
-        </div>
-        <figcaption>The agent writes a page, serves it from a shell and opens it, on its own Ubuntu desktop.</figcaption>
+        <img src="assets/img/workflow.webp" alt="A recurring site check branches to a success path or an alert." width="1000" height="700" loading="lazy">
+        <figcaption>
+          <button type="button" data-scene="workflow" data-back="Try a success" hidden>Try a failure</button>
+          <span aria-live="polite">The store is up. No alert.</span>
+          <template>The check failed. Send an alert.</template>
+        </figcaption>
       </figure>
-      <dl class="rows">
-        <div><dt>Live in the chat</dt><dd>The desktop streams into Pantheon. Watch it work or take the keyboard.</dd></div>
-        <div><dt>Its own browser</dt><dd>A separate Firefox on its own screen, locked down by policy.</dd></div>
-        <div><dt>Snapshots and Reset</dt><dd>Save a starting point. If something breaks, roll back in one click.</dd></div>
-        <div><dt>Per person</dt><dd>Everyone has their own home folder, projects and network rules.</dd></div>
-      </dl>
     </div>
-  </div>
-</section>
-
-<section class="section" id="features" aria-labelledby="h-features">
-  <div class="wrap">
-    <div class="side"><h2 id="h-features">Features</h2><p>What runs around the desktop and the phone</p></div>
-    <div class="main">
-      <h3 class="headline">Everything else the agent needs to finish the job.</h3>
-      <dl class="rows">
-                <div><dt>The Brain</dt><dd><p>Pantheon remembers what you tell it: preferences, projects, people, facts. The part that matters is pulling up the right memory at the right moment, and it's very good at that. On our test set the right memory comes back first almost every time, and it's always in the top five. The search Pantheon replaced got it into the top five only four times out of ten.</p><p>It runs on a small embedding model that ships inside Pantheon, so nothing extra to install and nothing leaves the box. You can read every memory and see where it came from.</p></dd></div>
-        <div><dt>Agents</dt><dd>259 agents in 18 teams. They hand work to each other, review it and report back, and each one comes with test cases that run through the real harness.</dd></div>
-        <div><dt>Workbench</dt><dd>Describe an automation in the chat and get a scheduled or event-driven workflow back, switched off until you've checked it. Branches, dry runs that touch nothing, and versions you can undo.</dd></div>
-        <div><dt>Models</dt><dd>LM Studio, Ollama, vLLM, llama.cpp or any OpenAI-compatible server, plus the big hosted providers by API key or subscription. Use a different model for each task if you want.</dd></div>
-        <div><dt>Voice</dt><dd>Talk to it like a phone call. Whisper listens, and Kokoro, Chatterbox or Piper answers, all on your own hardware.</dd></div>
-        <div><dt>Tools and MCP</dt><dd>Shell, files, skills and MCP servers, behind approval rules you set per person. The agent can write a new MCP server in its desktop and test it before an admin turns it on.</dd></div>
-        <div><dt>The rest</dt><dd>Research that reads its sources, a document editor with PDF and Word export, email triage with replies that wait for your OK, notes, tasks, a CalDAV calendar, and approvals on your lock screen.</dd></div>
-      </dl>
-      <div class="pair">
-        <figure>
-          <div class="shot">
-            <img class="shot-d" src="assets/img/workbench-dark.webp" width="1440" height="900" alt="The Workbench canvas: a chain of steps with a dashed failure branch" loading="lazy">
-            <img class="shot-l" src="assets/img/workbench-light.webp" width="1440" height="900" alt="The Workbench canvas in the light theme" loading="lazy">
-          </div>
-          <figcaption>The Workbench, with a failure branch.</figcaption>
-        </figure>
-        <figure>
-          <div class="shot">
-            <img class="shot-d" src="assets/img/documents-dark.webp" width="1440" height="900" alt="Pantheon's document editor with a draft open beside the chat" loading="lazy">
-            <img class="shot-l" src="assets/img/documents-light.webp" width="1440" height="900" alt="Pantheon's document editor in the light theme" loading="lazy">
-          </div>
-          <figcaption>Documents, next to the chat that's writing them.</figcaption>
+  </section>
+  <section class="night" id="models" aria-labelledby="model-heading">
+    <div class="wrap routes">
+      <h2 id="model-heading">Where does your <em>prompt go?</em></h2>
+      <p>You can switch models without moving your files. What changes is where Pantheon sends each request.</p>
+      <a class="textlink" href="#intelligence">See smart model switching ↓</a>
+      <div class="paths">
+        <div>
+          <h3>On your hardware</h3>
+          <p>Connect a local model through Ollama, LM Studio, llama.cpp or vLLM. The model runs on your machine. Tools you connect can still send data elsewhere.</p>
+        </div>
+        <img src="assets/img/endpoint.webp" alt="A project connected to a local inference server, with a hosted model shown separately." width="1000" height="700" loading="lazy">
+        <div>
+          <h3>With a provider</h3>
+          <p>You don’t need a GPU to use a hosted model. Its provider receives your prompt and the context you send with it. Check the fees and data policy first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="intelligence" class="night engine" aria-labelledby="smart-heading">
+    <div class="wrap">
+      <p class="build">Smart inference · Dev build</p>
+      <h2 id="smart-heading">What if your model<br><em>gets stuck?</em></h2>
+      <div class="switching">
+        <div class="steps">
+          <h3>Phone a Friend</h3>
+          <p>After a few failed fixes, your agent can ask another model for a second opinion. It explains what you asked for and what went wrong. If the call costs money, Pantheon asks you first.</p>
+          <h3>Smart model switching</h3>
+          <p>Can both models fit in memory? With Ollama or LM Studio 0.4 and later, Pantheon checks before it switches. If space is tight, it can unload a model you haven’t used lately.</p>
+          <details><summary>How does it know what fits?</summary>
+            <p>On a native install with the model server on the same machine, Pantheon can check GPU memory or system RAM. If you run in a container or use a remote server, set the memory budget yourself.</p>
+            <p>If Pantheon can’t estimate the size, it leaves loaded models alone. If the server refuses to load the next model, Pantheon can free up memory and try again.</p>
+          </details>
+        </div>
+        <figure class="allocation">
+          <svg viewBox="0 0 560 320" role="img" aria-label="A coding model asks a second model about a failed fix. Both models fit in the first example. With less memory, the first model unloads before the second loads.">
+            <g fill="none" stroke="#527496">
+              <path d="M134 123C237 55 311 55 426 123M134 123C237 191 311 191 426 123" stroke-dasharray="4 6"/>
+              <path d="M185 236H375M185 228V244M375 228V244"/>
+              <rect class="budget" x="50" y="260" width="460" height="38" rx="3"/>
+            </g>
+            <g class="exchange" fill="none" stroke-linecap="round" stroke-width="6">
+              <path pathLength="100" d="M134 123C237 55 311 55 426 123" stroke="#8acaff"/>
+              <path pathLength="100" d="M426 123C311 191 237 191 134 123" stroke="#ffc066"/>
+            </g>
+            <g class="memory-a">
+              <g class="spool" transform="translate(109 120)" stroke="#9dceff"><ellipse rx="53" ry="4" transform="rotate(13)" fill="none"/><ellipse rx="53" ry="8" transform="rotate(26)" fill="none"/><ellipse rx="53" ry="12" transform="rotate(39)" fill="none"/><ellipse rx="53" ry="16" transform="rotate(52)" fill="none"/><ellipse rx="53" ry="20" transform="rotate(65)" fill="none"/><ellipse rx="53" ry="24" transform="rotate(78)" fill="none"/><ellipse rx="53" ry="28" transform="rotate(91)" fill="none"/><ellipse rx="53" ry="32" transform="rotate(104)" fill="none"/><ellipse rx="53" ry="36" transform="rotate(117)" fill="none"/><ellipse rx="53" ry="40" transform="rotate(130)" fill="none"/><ellipse rx="53" ry="44" transform="rotate(143)" fill="none"/><ellipse rx="53" ry="48" transform="rotate(156)" fill="none"/></g>
+              <rect x="57" y="267" width="180" height="24" rx="2" fill="#75b5fc"/>
+            </g>
+            <g class="memory-b">
+              <g class="spool" transform="translate(451 120)" stroke="#ffc066"><ellipse rx="53" ry="4" transform="rotate(13)" fill="none"/><ellipse rx="53" ry="8" transform="rotate(26)" fill="none"/><ellipse rx="53" ry="12" transform="rotate(39)" fill="none"/><ellipse rx="53" ry="16" transform="rotate(52)" fill="none"/><ellipse rx="53" ry="20" transform="rotate(65)" fill="none"/><ellipse rx="53" ry="24" transform="rotate(78)" fill="none"/><ellipse rx="53" ry="28" transform="rotate(91)" fill="none"/><ellipse rx="53" ry="32" transform="rotate(104)" fill="none"/><ellipse rx="53" ry="36" transform="rotate(117)" fill="none"/><ellipse rx="53" ry="40" transform="rotate(130)" fill="none"/><ellipse rx="53" ry="44" transform="rotate(143)" fill="none"/><ellipse rx="53" ry="48" transform="rotate(156)" fill="none"/></g>
+              <rect class="reserved" x="242" y="267" width="206" height="24" rx="2" fill="#ffc066"/>
+            </g>
+            <g font-family="Geist,sans-serif" font-size="22" text-anchor="middle" fill="#dce6f9">
+              <text x="109" y="34">Your model</text><text x="451" y="34">Second model</text>
+              <text x="280" y="133">Ask for help →</text><text x="280" y="222">Memory budget</text>
+            </g>
+          </svg>
+          <figcaption>
+            <button type="button" hidden>Try less memory</button>
+            <span aria-live="polite">Illustration · Both models fit.</span>
+          </figcaption>
         </figure>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section" id="security" aria-labelledby="h-security">
-  <div class="wrap">
-    <div class="side"><h2 id="h-security">Security</h2><p>Made to run on a server</p></div>
-    <div class="main">
-      <h3 class="headline">Your data stays on your hardware.</h3>
-      <dl class="rows">
-        <div><dt>No telemetry</dt><dd>Pantheon makes no calls home. A check in CI fails the build if a fresh install reaches out to the internet on its own.</dd></div>
-        <div><dt>Accounts</dt><dd>Sign-in is always on, with two-factor. People and instances are kept apart, right down to their own phone.</dd></div>
-        <div><dt>Approvals</dt><dd>Sending, deleting and anything risky waits for a person. You can approve from your lock screen with Pantheon closed.</dd></div>
-        <div><dt>Supply chain</dt><dd>Third-party code is pinned, vendored and licence-checked in CI instead of pulled at runtime.</dd></div>
-        <div><dt>The phone</dt><dd>Secure ADB checked at boot, a pinned <code>scrcpy-server</code> hash, and TLS with a pinned certificate for a phone on another machine.</dd></div>
-        <div><dt>Deployment</dt><dd>One Compose file, with NVIDIA and AMD GPU setups. The deployment guide covers hypervisor hosts, Swarm and a remote workstation.</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="about" aria-labelledby="h-about">
-  <div class="wrap">
-    <div class="side"><h2 id="h-about">About</h2><p>Where Pantheon came from</p></div>
-    <div class="main">
-      <div class="prose">
-        <p>Pantheon started because I was bored. I wanted to see how far multi-agent orchestration could go in DevOps if I put several frontier models on the same work and let them run. Pantheon is what came out of that, after more than $45,000 in compute across three providers.</p>
-        <p>It's built on Odysseus. I liked its shell, but underneath was a chatbot with a few half-built automations and a lot of finished code nobody had wired up. I connected what was there and then built what an agent actually needs to get work done: the desktop first, then the phone, then everything around them. What came out is a next-generation agent harness.</p>
-        <p>It's free, it's AGPL and it isn't for sale. It runs on your machine with the models you pick, and it answers to you and your team.</p>
-      </div>
-      <blockquote class="quote">Whether you're one person on a single GPU or a billion-dollar firm, if it's useful, use it.</blockquote>
-      <p class="sig">ImPanick, who builds Pantheon</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="install" aria-labelledby="h-install">
-  <div class="wrap">
-    <div class="side"><h2 id="h-install">Install</h2><p>Docker, a VM, or native</p></div>
-    <div class="main">
-      <h3 class="headline">Running in a few minutes.</h3>
+  </section>
+  <section id="network" class="night infrastructure" aria-labelledby="network-heading">
+    <div class="wrap">
       <div>
-        <div class="tabs" role="tablist" aria-label="Install method">
-          <button role="tab" id="t-docker" aria-controls="p-docker" aria-selected="true">Docker</button>
-          <button role="tab" id="t-host" aria-controls="p-host" aria-selected="false" tabindex="-1">VM or LXC with a stack manager</button>
-          <button role="tab" id="t-windows" aria-controls="p-windows" aria-selected="false" tabindex="-1">Windows</button>
-          <button role="tab" id="t-mac" aria-controls="p-mac" aria-selected="false" tabindex="-1">macOS</button>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-docker" aria-labelledby="t-docker">
-          <p class="intro">The quickest way in. These commands work the same in PowerShell and in a Linux or macOS terminal.</p>
-          <ol class="steps">
-            <li><div><p><b>Get the code.</b></p>
-              <div class="code"><pre><code><span class="p">$ </span>git clone https://github.com/ImPanick/pantheon.git
-<span class="p">$ </span>cd pantheon</code></pre><button class="copy" type="button">Copy</button></div></div></li>
-            <li><div><p><b>Make your settings file.</b> It's commented and works as it is.</p>
-              <div class="code"><pre><code><span class="p">$ </span>cp .env.example .env</code></pre><button class="copy" type="button">Copy</button></div></div></li>
-            <li><div><p><b>Start it.</b></p>
-              <div class="code"><pre><code><span class="p">$ </span>docker compose up -d --build</code></pre><button class="copy" type="button">Copy</button></div></div></li>
-            <li><div><p><b>Open <span class="mono">http://localhost:7000</span></b> and create the admin account.</p></div></li>
-          </ol>
-          <p class="note"><b>For the phone,</b> an admin accepts Google's Android SDK licence once. Nothing of Google's is downloaded before that: <code>docker compose run --rm android-vm accept-license</code>. The phone needs KVM, so Linux, or Docker Desktop on WSL 2.</p>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-host" aria-labelledby="t-host" hidden>
-          <p class="intro">For a homelab or a server: Pantheon in its own VM or LXC container, deployed as a stack from Portainer, Dockhand, Arcane or any manager that runs Compose.</p>
-          <ol class="steps">
-            <li><div><p><b>Make the VM and pass virtualization through.</b> The desktops and phones need the CPU's VT-x or AMD-V inside the guest. On Proxmox, set the VM's CPU type to <span class="mono">host</span>. On ESXi, tick <i>Expose hardware assisted virtualization to the guest OS</i>. For an LXC container, pass <span class="mono">/dev/kvm</span> into it. Without this the desktops fall back to slow emulation and there are no phones.</p>
-              <div class="code"><pre><code><span class="p"># </span>qm set &lt;vmid&gt; --cpu host</code></pre><button class="copy" type="button">Copy</button></div></div></li>
-            <li><div><p><b>Install Docker and your stack manager</b> in the guest.</p></div></li>
-            <li><div><p><b>Add a stack from Git.</b> Repository <span class="mono">https://github.com/ImPanick/pantheon</span>, branch <span class="mono">main</span>, compose file <span class="mono">docker-compose.yml</span>. If your manager can't pull from Git, clone the repo into the guest and point it at that folder.</p></div></li>
-            <li><div><p><b>Let other machines reach it.</b> Pantheon only listens on the guest itself by default. Add this variable to the stack. Any other setting from <span class="mono">.env.example</span> can go in the same way.</p>
-              <div class="code"><pre><code>APP_BIND=0.0.0.0</code></pre><button class="copy" type="button">Copy</button></div></div></li>
-            <li><div><p><b>Deploy, then open <span class="mono">http://&lt;guest address&gt;:7000</span></b> and create the admin account. Put it behind your reverse proxy for HTTPS.</p></div></li>
-          </ol>
-          <p class="note"><b>For the phone,</b> accept Google's SDK licence once from a shell in the guest, inside a clone of the repo, with the stack's name as the project name: <code>docker compose -p &lt;stack name&gt; run --rm android-vm accept-license</code>. The <a href="https://github.com/ImPanick/pantheon/blob/dev/docs/deployment.md#hypervisor-hosts">hypervisor guide</a> covers ESXi, Proxmox and Hyper-V in full.</p>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-windows" aria-labelledby="t-windows" hidden>
-          <p class="intro">Native, no Docker needed.</p>
-          <ol class="steps">
-            <li><div><p><b>Get the code</b> in PowerShell.</p>
-              <div class="code"><pre><code><span class="p">PS&gt; </span>git clone https://github.com/ImPanick/pantheon.git
-<span class="p">PS&gt; </span>cd pantheon</code></pre><button class="copy" type="button">Copy</button></div></div></li>
-            <li><div><p><b>Run the launcher.</b> It sets up a Python environment, installs what it needs, asks for the admin account and starts the server. It's safe to run again.</p>
-              <div class="code"><pre><code><span class="p">PS&gt; </span>.\launch-windows.ps1</code></pre><button class="copy" type="button">Copy</button></div></div></li>
-            <li><div><p><b>Open <span class="mono">http://localhost:7000</span></b> and sign in.</p></div></li>
-          </ol>
-          <p class="note"><b>If PowerShell won't run the script</b> because of its execution policy, add <code>-ExecutionPolicy Bypass</code> for that one run: <code>powershell -ExecutionPolicy Bypass -File .\launch-windows.ps1</code>. Pantheon listens on <span class="mono">127.0.0.1</span> by default, so only your machine can reach it until you change that.</p>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-mac" aria-labelledby="t-mac" hidden>
-          <p class="intro">Native on Apple Silicon, so your Mac's GPU serves the models.</p>
-          <ol class="steps">
-            <li><div><p><b>Get the code.</b></p>
-              <div class="code"><pre><code><span class="p">$ </span>git clone https://github.com/ImPanick/pantheon.git
-<span class="p">$ </span>cd pantheon</code></pre><button class="copy" type="button">Copy</button></div></div></li>
-            <li><div><p><b>Run the quick start.</b> It installs what Pantheon needs through Homebrew and launches it.</p>
-              <div class="code"><pre><code><span class="p">$ </span>./start-macos.sh</code></pre><button class="copy" type="button">Copy</button></div></div></li>
-            <li><div><p><b>Open <span class="mono">http://localhost:7000</span></b> and sign in.</p></div></li>
-          </ol>
-          <p class="note"><b>The phone</b> on a Mac runs on a small host worker that uses Hypervisor.Framework. The quick start sets it up.</p>
-        </div>
+        <p class="build">Network &amp; Apollo · Dev build</p>
+        <h2 id="network-heading">Run your network <em>with Apollo.</em></h2>
+        <p>Show Apollo which machine runs your store and where the database lives. If checkout fails, ask it to check the services and walk you through a fix.</p>
+        <a class="textlink" href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/setup.md#L2288-L2395">How Apollo uses the map ↗</a>
       </div>
-      <div class="install-links">
-        <a href="https://github.com/ImPanick/pantheon/blob/dev/docs/setup.md">Setup guide</a>
-        <a href="https://github.com/ImPanick/pantheon/blob/dev/docs/deployment.md">Deploying on a server</a>
-        <a href="https://github.com/ImPanick/pantheon/blob/dev/docs/android-host.md">Android host guide</a>
-        <a href="https://github.com/ImPanick/pantheon/blob/dev/docs/capabilities.md">Everything it does</a>
-      </div>
+      <figure>
+        <svg viewBox="0 0 564 344" role="img" aria-label="The store service runs in a virtual machine on a declared host. A vault link is separate from host access. After approval a planned change is checked against the service.">
+          <g stroke="#5385b3" fill="none">
+            <path d="M32 56L185 15L341 56L187 98Z M32 56V258L187 300L341 258V56M187 300V98" stroke-width="2"/>
+            <path d="M32 155L187 197L341 155M32 214L187 256L341 214"/>
+            <path class="service" pathLength="100" d="M187 68H433" stroke="#ffbf67" stroke-width="3"/>
+            <path class="link-line" d="M433 68V135M434 197V264H332" stroke="#ffbf67" stroke-dasharray="5 7" stroke-width="3"/>
+          </g>
+          <g font-family="Geist,sans-serif" font-size="22" fill="#c1dcff">
+            <text x="59" y="127">Store</text><text x="59" y="198">Web VM</text><text x="59" y="256">Host</text>
+            <text x="397" y="42" fill="#ffc366">Apollo</text>
+            <text x="360" y="174">Vault login</text>
+            <text x="371" y="308" fill="#ffc366">Host access</text>
+          </g>
+          <path class="health" d="M433 68H187" fill="none" stroke="#fff0c2" pathLength="100" stroke-width="7" stroke-linecap="round"/>
+          <g fill="#ffc062"><circle cx="187" cy="68" r="6"/><circle cx="434" cy="135" r="6"/><circle cx="332" cy="264" r="6"/></g>
+        </svg>
+        <figcaption class="bench">
+          <button type="button" hidden>Show a change plan</button>
+          <span aria-live="polite">Example check · Read the store’s health page and report its status.</span>
+        </figcaption>
+      </figure>
+      <ol>
+        <li><h3>Map your store</h3><p>In Network, drag the store onto its VM and connect it to the database. Add the address and link a saved login by name. Drawing the map alone gives Apollo no access.</p></li>
+        <li><h3>Find the problem</h3><p>Apollo can read the store’s health page. Before it changes anything, you can see what it plans to do on each machine, how it will check the fix and how to undo it.</p></li>
+        <li><h3>Approve the plan</h3><p>Check the machine’s identity and grant the access you want Apollo to have. Press Go to run the plan and see the results. A scheduled job waits if it needs more permission.</p></li>
+      </ol>
     </div>
-  </div>
-</section>
-
-<section class="section" id="questions" aria-labelledby="h-questions">
-  <div class="wrap">
-    <div class="side"><h2 id="h-questions">Questions</h2></div>
-    <div class="main">
+  </section>
+  <section class="paper growth" id="growth" aria-labelledby="growth-heading">
+    <div class="wrap">
+      <p class="build">Apollo · Dev build</p>
+      <h2 id="growth-heading">Missing a specialist? <em>Make one.</em></h2>
+      <p>Your team has its own accessibility checklist. Give it to Apollo and ask for an agent to review this release. If you want the same reviewer next time, Apollo can propose a permanent role.</p>
+      <ol class="pipeline">
+        <li><svg viewBox="0 0 124 90" aria-hidden="true"><circle cx="62" cy="45" r="34" stroke-dasharray="4 6"/><path d="M62 32V58M49 45H75"/></svg><h3>Check the roster</h3><p>Check whether an existing agent can do the review.</p></li>
+        <li><svg viewBox="0 0 124 90" aria-hidden="true"><path d="M37 15H79L90 26V75H37ZM49 31H70M49 43H78M49 55H70M49 65H60"/></svg><h3>Write the role</h3><p>Apollo drafts instructions, selects existing tools and creates test cases.</p></li>
+        <li><svg viewBox="0 0 124 90" aria-hidden="true"><path d="M62 13L90 24V44Q90 63 62 79Q34 63 34 44V24ZM47 43L58 54L78 32"/></svg><h3>Test and approve</h3><p>Apollo tests the agent with the model it will use. An admin reviews the results and permissions.</p></li>
+        <li><svg viewBox="0 0 124 90" aria-hidden="true"><path d="M62 28V47M20 60V47H103V60M62 47V60"/><circle cx="62" cy="18" r="10"/><circle cx="20" cy="70" r="10"/><circle cx="62" cy="70" r="10"/><circle cx="103" cy="70" r="10"/></svg><h3>Hire it again</h3><p>After approval, anyone on the server can hire the new agent. An admin can restore a previous version.</p></li>
+      </ol>
+      <details><summary>Do I need a whole new agent?</summary>
+        <p><strong>Skills.</strong> In the dev build, ask for a draft and publish it yourself. For skills learned from completed chats, set an automatic publishing threshold or review them yourself.</p>
+        <p><strong>Workflows.</strong> In the main install, describe the recurring check and review the draft in Workbench before you enable it.</p>
+        <p><strong>MCP servers.</strong> If a tool is missing, Pantheon can build an MCP server and test it on the workstation. An admin registers it before agents can use it.</p>
+      </details>
+    </div>
+  </section>
+  <section class="night more" id="capabilities" aria-labelledby="more-heading">
+    <div class="wrap split">
+      <div>
+        <h2 id="more-heading">Inside <em>Pantheon</em></h2>
+        <p>Here’s what you can do with the version below. Look for “Dev build” to see what’s available on the development branch.</p>
+        <a class="textlink" href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/README.md#everything-in-the-box">Main feature list ↗</a>
+      </div>
       <div class="faq">
-        <details open><summary>What hardware do I need?</summary><div class="a">
-          <p>The minimum runs one person with a hosted model, one desktop and one phone. The recommended spec leaves room for local models and a few people at once.</p>
-          <div class="table-wrap"><table>
-            <thead><tr><th scope="col"></th><th scope="col">Minimum</th><th scope="col">Recommended</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">CPU</th><td>6 cores, 64-bit, with VT-x or AMD-V turned on</td><td>8 to 16 cores, more for a team</td></tr>
-              <tr><th scope="row">Memory</th><td>16 GB</td><td>32 GB, or 64 GB and up for a team or local models on the same machine</td></tr>
-              <tr><th scope="row">Storage</th><td>100 GB free on an SSD</td><td>250 GB or more on NVMe</td></tr>
-              <tr><th scope="row">GPU</th><td>None, with a hosted model</td><td>16 GB of VRAM for local models, 24 GB for the larger vision models that drive the desktop and phone</td></tr>
-              <tr><th scope="row">Host</th><td>Linux with KVM, Windows with WSL 2, or a Mac with Apple Silicon</td><td>Linux on bare metal</td></tr>
-            </tbody>
-          </table></div>
-          <p>Each phone takes 4 cores by default and each desktop 2, and both only hold the memory they're actually using. On a Mac, count unified memory: 16 GB to start, 32 GB or more for local models.</p>
-        </div></details>
-        <details><summary>Is it really free?</summary><div class="a"><p>Yes. Pantheon is AGPL-3.0-or-later and will stay free and open source. There's no paid tier and nothing held back. The only bills are ones you choose, like a hosted model.</p></div></details>
-        <details><summary>Do I need a GPU?</summary><div class="a"><p>No. Point it at a hosted model and it runs on modest hardware. With a GPU you can run models locally, and Pantheon ships Compose files for NVIDIA and AMD.</p></div></details>
-        <details><summary>Which models does it work with?</summary><div class="a"><p>Any OpenAI-compatible server, including LM Studio, Ollama, vLLM and llama.cpp, plus the big hosted providers by API key or an existing subscription. You can chat with one model and give each task another. To drive the desktop and phone, a model needs vision and tool calling.</p></div></details>
-        <details><summary>Does anything leave my server?</summary><div class="a"><p>Only what you send. Pantheon has no telemetry. If you use a hosted model, that provider sees the requests you send it, and nobody else sees anything.</p></div></details>
-        <details><summary>Can my team share one install?</summary><div class="a"><p>Yes, that's what it's built for. Everyone has a separate account down to their own desktop and phone, and an admin decides who can use what.</p></div></details>
-        <details><summary>Why does the phone need a hypervisor?</summary><div class="a"><p>It's Google's Android Emulator, and it needs hardware acceleration to run well: KVM on Linux, WHPX on Windows, Hypervisor.Framework on Apple Silicon. Without one you get a mobile browser view instead, and Pantheon tells you that's what happened.</p></div></details>
+        <details><summary>Daily assistance &amp; approvals</summary>
+          <p>Set up a personal assistant for daily check-ins. Ask for a plan before the agent acts, or use plain chat without tools. Enable Web Push for approval requests while the app is closed.</p>
+          <p><strong>Dev build</strong> · Use Nobody mode to keep a conversation separate from your saved memories. For repeated questions that only read data, try the reasoning cache in shadow mode to see how its answers compare.</p>
+        </details>
+        <details><summary>Research, writing &amp; memory</summary>
+          <p>Ask for a report with sources. Compare answers before you see which model wrote each one. In the Brain, review, correct or remove memories between conversations.</p>
+          <p>Type / to call a skill. Group skills by project and control which ones are available.</p>
+        </details>
+        <details><summary>Mail, calendars &amp; creative tools</summary>
+          <p>Connect your email over IMAP and SMTP to sort incoming mail and draft replies. Sync a CalDAV calendar, keep tasks and notes, or edit images in the gallery.</p>
+          <p>Dictate a message and hear a reply with local voice models. The available voices depend on your hardware.</p>
+        </details>
+        <details><summary>Agents, skills &amp; automation</summary>
+          <p>Choose from 259 specialist agents. In the dev build, Apollo can also <a href="#growth">create a new specialist</a>. Ask one to plan before acting, run scheduled tasks or start a workflow when mail arrives. Connect MCP tools or have the agent build and test a server for an admin to register.</p>
+          <p>With <a href="#intelligence">Phone a Friend</a> in the dev build, a stuck agent can ask another model. Set per-person approval rules and decide which credentials an agent may use from the vault.</p>
+        </details>
+        <details><summary>Serving models &amp; connecting systems</summary>
+          <p>Use hardware recommendations to pick a model and serve it locally or on a remote machine over SSH. Connect other systems using API tokens and webhooks.</p>
+          <p><strong>Dev build</strong> · Connect Prometheus or Grafana so an agent can investigate an alert. Review <a href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/capabilities.md#integrating-with-it">telemetry and integration options</a>.</p>
+        </details>
+        <details><summary>Project boards, design &amp; coding agents</summary>
+          <p><strong>Dev build</strong> · Plan a sprint on Boards, assign work to agents and track release decisions with Apollo. In the shared IDE, switch to Design, inspect a checkpoint or delegate a subtask to another coding agent.</p>
+          <p>Connect supported outside agents through the <a href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/acp.md">Agent Client Protocol</a>. See the <a href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/features.md">dev feature list</a>.</p>
+        </details>
+        <details><summary>Identity, backups &amp; audit</summary>
+          <p>Set account privileges and use two-factor authentication. Protect data exports and review <a href="#security">security and compliance requirements</a> before giving a team access.</p>
+          <p><strong>Dev build</strong> · Configure OpenID Connect or SAML sign-in. Review the <a href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/audit-trail.md">audit events and exclusions</a> and <a href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/backup-restore.md">passphrase-protected backup tool</a>.</p>
+        </details>
+        <details><summary>Infrastructure &amp; team deployment</summary>
+          <p>In the dev build, <a href="#network">declare services in Network</a> and review Apollo’s change plans. Keep Pantheon on a single machine or connect a remote workstation and inference server. Decide which networks each agent can reach.</p>
+          <p><strong>Dev build</strong> · Review the <a href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/deployment.md">deployment guide</a> for the separate Android VM service, Docker Swarm and Kubernetes or k3s using Helm. These configurations require operator setup.</p>
+        </details>
       </div>
     </div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <div>
-      <a class="brand" href="./"><svg aria-hidden="true"><use href="#mark"/></svg><span>Pantheon</span></a>
-      <p class="fine">The AI workspace you host yourself. Free and open source under AGPL-3.0-or-later.</p>
+  </section>
+  <section class="night apollo-band" id="apollo" aria-labelledby="apollo-heading">
+    <div class="wrap">
+      <img src="assets/img/apollo.webp" alt="" width="1000" height="700" loading="lazy">
+      <div>
+        <h2 id="apollo-heading">Give <em>Apollo</em> a project.</h2>
+        <p>Ask for release notes by Friday. Apollo can put one agent on the draft and another on review. If they need your call on a breaking change, you’ll see the question in the same conversation.</p>
+        <a class="textlink" href="apollo/">Explore Apollo in the dev build →</a>
+        <p class="scope">Apollo isn’t in the main install yet.</p>
+      </div>
     </div>
-    <div><h4>Product</h4><ul><li><a href="#apollo">Apollo</a></li><li><a href="#phone">Phone</a></li><li><a href="#desktop">Desktop</a></li><li><a href="apollo/">Apollo launch post</a></li><li><a href="#install">Install</a></li></ul></div>
-    <div><h4>Docs</h4><ul><li><a href="https://github.com/ImPanick/pantheon/blob/dev/docs/setup.md">Setup</a></li><li><a href="https://github.com/ImPanick/pantheon/blob/dev/docs/deployment.md">Deployment</a></li><li><a href="https://github.com/ImPanick/pantheon/blob/dev/docs/features.md">Features</a></li><li><a href="https://github.com/ImPanick/pantheon/blob/main/SECURITY.md">Security policy</a></li></ul></div>
-    <div><h4>Project</h4><ul><li><a href="https://github.com/ImPanick/pantheon">GitHub</a></li><li><a href="https://github.com/ImPanick/pantheon/blob/main/CONTRIBUTING.md">Contributing</a></li><li><a href="https://github.com/ImPanick/pantheon/blob/main/LICENSE">Licence</a></li><li><a href="https://github.com/ImPanick/pantheon/issues">Report an issue</a></li></ul></div>
+  </section>
+  <section class="night deployment" id="deployment" aria-labelledby="deploy-heading">
+    <div class="wrap">
+      <h2 id="deploy-heading">From a homelab to <em>an enterprise network.</em></h2>
+      <p>Start on one computer. When your team needs more room, you can move the model to a GPU server and put the desktop on a separate Ubuntu VM. Pantheon and its SQLite database stay together.</p>
+      <figure>
+        <picture>
+          <source media="(max-width:710px)" srcset="assets/img/deployment-small.webp">
+          <img src="assets/img/deployment.webp" alt="Example deployment with a browser reaching Pantheon via HTTPS, a separate model server and an Ubuntu workstation VM." width="1800" height="765" loading="lazy">
+        </picture>
+        <canvas hidden aria-hidden="true"></canvas>
+        <figcaption>
+          <span class="layout-state">Example team deployment</span>
+          <button type="button" hidden>Show team deployment</button>
+        </figcaption>
+      </figure>
+      <p class="qualification">Example setup. You configure the connections, HTTPS and access rules.</p>
+    </div>
+  </section>
+  <div class="paper guide">
+    <nav class="wrap guide-nav" aria-label="Deployment guide">
+      <a href="#security" id="to-security">Certification Readiness</a>
+      <a href="#specs" id="to-specs">Technical Specs</a>
+      <a href="#install" id="to-install">Installation</a>
+    </nav>
+    <section class="wrap trust" id="security" aria-labelledby="security-heading">
+      <div class="trust-intro">
+        <h2 id="security-heading">Security &amp; <em>compliance</em></h2>
+        <p>Who can open a workspace? Which providers see customer data? Here’s what Pantheon controls and what your team needs to set up.</p>
+      </div>
+      <div class="responsibility">
+        <div>
+          <h3>Included in the current install</h3>
+          <p>Each person can turn on two-factor authentication. Admins decide who can use the workstation and its tools. Pantheon records sign-in attempts and account changes.</p>
+          <a class="textlink" href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/THREAT_MODEL.md#authentication">Authentication details ↗</a>
+        </div>
+        <div>
+          <h3>What your team manages</h3>
+          <p>Set up HTTPS before remote access. Review workstation privileges, including sudo, which is on by default. Encrypt host storage and backups. Exports can contain unencrypted API keys.</p>
+          <a class="textlink" href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/docs/setup.md#private-or-proxied-deployments">Private deployment guide ↗</a>
+        </div>
+      </div>
+      <aside>
+        <h3>Dev build only</h3>
+        <p>You can label sensitive chats to limit them to local models, encrypt stored messages and record access. These controls apply to labeled chats. Files you upload still go in the main upload folder.</p>
+        <a class="textlink" href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/hipaa-ready.md">Control scope ↗</a>
+      </aside>
+      <h3 class="assessment">Planning an assessment</h3>
+      <p>Your organization is responsible for compliance. You’ll need evidence of how you run Pantheon. Installing it doesn’t give you a certification or an audit report.</p>
+      <dl>
+        <div><dt>HIPAA</dt><dd>Assess risks to protected health information. Review safeguards, workforce policies and any required business associate agreements before use.</dd></div>
+        <div><dt>SOC 2 Type II</dt><dd>Define which services and controls are in scope. Keep evidence that controls operated throughout the period your independent auditor examines.</dd></div>
+        <div><dt>ISO/IEC 27001</dt><dd>Include the deployment in your information security management system. Document risks, assign control owners and review how well controls work.</dd></div>
+      </dl>
+    </section>
+    <section class="wrap ledger" id="specs" aria-labelledby="spec-heading">
+      <div>
+        <h2 id="spec-heading">Technical <em>specifications</em></h2>
+        <p>Docker Compose includes the workstation. Native installs need a separate workstation for desktop control. See the <a href="#swarm">Swarm</a> and <a href="#kubernetes">Kubernetes</a> previews for cluster requirements.</p>
+        <a class="textlink" href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/docs/setup.md#L204-L224">Workstation setup ↗</a>
+      </div>
+      <dl>
+        <div><dt>Host</dt><dd>Docker Compose v2 on your machine or in a Linux VM or LXC guest that supports Docker. Native launchers for Windows and Apple Silicon Macs.</dd></div>
+        <div><dt>Isolation</dt><dd>Automatic mode gives each person a VM when Docker has KVM access. Otherwise people use separate Unix accounts in a shared container.</dd></div>
+        <div><dt>Models</dt><dd>Connect an OpenAI-compatible endpoint. Choose a model with vision and tool calling for screen work.</dd></div>
+        <div><dt>Android 15</dt><dd>Requires the container workstation, KVM and acceptance of the Android SDK licence. Browser mobile view only tests websites.</dd></div>
+        <div><dt>Extensions</dt><dd>Connect MCP servers and add custom skills. Set tool approvals per person.</dd></div>
+      </dl>
+    </section>
+    <section class="wrap split" id="install">
+      <div>
+        <h2>Install <em>Pantheon</em></h2>
+        <p>Where will you run it?</p>
+        <nav class="targets" aria-label="Deployment target">
+          <a id="for-single" href="#single">
+            <svg aria-hidden="true" viewBox="0 0 52 44"><rect x="5" y="5" width="42" height="28" rx="3"/><path d="M5 27h42M26 33v6m-9 0h18M15 13l4 4-4 4m8 0h6"/></svg>
+            <span>One machine<small>Docker Compose or native</small></span>
+          </a>
+          <a id="for-swarm" href="#swarm">
+            <svg aria-hidden="true" viewBox="0 0 52 44"><rect x="14" y="2" width="24" height="11" rx="2"/><rect x="2" y="29" width="20" height="12" rx="2"/><rect x="30" y="29" width="20" height="12" rx="2"/><path d="M26 13v8M12 29v-8h28v8M19 8h3M7 35h3m25 0h3"/></svg>
+            <span>Docker Swarm<small>Existing cluster · Dev preview</small></span>
+          </a>
+          <a id="for-kubernetes" href="#kubernetes">
+            <svg aria-hidden="true" viewBox="0 0 52 44"><path d="M26 2l18 10v20L26 42 8 32V12ZM8 12l18 10 18-10M26 22v20M17 7l18 10v20M35 7 17 17v20M8 22l18 10 18-10"/></svg>
+            <span>Kubernetes<small>K3s or K8s · Dev preview</small></span>
+          </a>
+        </nav>
+      </div>
+      <div class="install">
+        <section id="single">
+          <h3>Run it on one machine</h3>
+          <p>Docker Compose includes the desktop. For a native install, choose Windows or macOS below.</p>
+          <p class="note">With Git installed, start in a new folder. This checks out <a href="https://github.com/ImPanick/pantheon/tree/0bf49e44541ef6ac188b0417fc106f1581f2aebc">main 0bf49e4</a>.</p>
+          <div class="code"><pre><code>git clone https://github.com/ImPanick/pantheon.git
+cd pantheon
+git checkout --detach 0bf49e44541ef6ac188b0417fc106f1581f2aebc</code></pre><button class="copy-code" type="button">Copy</button></div>
+          <h3>Choose your host</h3>
+          <div class="tabs" role="tablist" aria-label="Install method">
+            <button role="tab" id="t-docker" aria-controls="p-docker" aria-selected="true">Docker</button>
+            <button role="tab" id="t-host" aria-controls="p-host" aria-selected="false">VM or LXC</button>
+            <button role="tab" id="t-windows" aria-controls="p-windows" aria-selected="false">Windows</button>
+            <button role="tab" id="t-mac" aria-controls="p-mac" aria-selected="false">macOS</button>
+          </div>
+          <div class="panel" id="p-docker">
+            <h4>Docker</h4>
+            <p>Install Docker with Compose v2. In the new checkout, run these commands in a terminal or PowerShell.</p>
+            <div class="code"><pre><code>cp .env.example .env
+docker compose up -d --build</code></pre><button class="copy-code" type="button">Copy</button></div>
+            <p>Once the containers are healthy, open <code>http://localhost:7000</code> and create the admin account.</p>
+          </div>
+          <div class="panel" id="p-host">
+            <h4>VM or LXC</h4>
+            <p>Use a Linux guest that supports Docker and Compose v2. Clone inside the guest. In a stack manager, use the checked-out folder as the build context and select <code>docker-compose.yml</code>. For a shell install in the guest, run the following.</p>
+            <div class="code"><pre><code>cp .env.example .env
+docker compose up -d --build</code></pre><button class="copy-code" type="button">Copy</button></div>
+            <p>Open <code>http://localhost:7000</code> inside the guest or through a secure tunnel. Create the admin account before configuring <a href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/docs/setup.md#private-or-proxied-deployments">remote access</a>. Android needs KVM passed through to the container.</p>
+          </div>
+          <div class="panel" id="p-windows">
+            <h4>Windows</h4>
+            <p>For a native install, use Python 3.11 or later and PowerShell 5.1 or later. Review the launcher and run it from the checkout if your script policy permits.</p>
+            <div class="code"><pre><code>.\launch-windows.ps1</code></pre><button class="copy-code" type="button">Copy</button></div>
+            <p>Follow the setup prompts, then open <code>http://localhost:7000</code> to finish setup or sign in.</p>
+          </div>
+          <div class="panel" id="p-mac">
+            <h4>macOS</h4>
+            <p>On Apple Silicon with Homebrew installed, run the native launcher in Terminal. It sets up the Python environment and starts the server.</p>
+            <div class="code"><pre><code>./start-macos.sh</code></pre><button class="copy-code" type="button">Copy</button></div>
+            <p>Open <code>http://localhost:7860</code> unless you overrode the port. Docker uses a different default.</p>
+          </div>
+          <p class="note">Then connect a model in Settings. Compose includes the workstation. Native installs need a separate one. See the <a href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/docs/setup.md#L204-L224">workstation setup instructions</a>.</p>
+          <a class="textlink" href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/docs/setup.md">Single-host setup guide <svg aria-hidden="true"><use href="#ext"/></svg></a>
+        </section>
+        <section id="swarm">
+          <h3>Use your Docker Swarm cluster</h3>
+          <p>Run the app and its helpers as a stack. Docker Compose runs the desktops and VMs on a Linux node with KVM.</p>
+          <p class="note">Dev preview · Start in a new folder with Git and Docker Compose v2. Get the stack from <a href="https://github.com/ImPanick/pantheon/tree/8bccd0d7870023b218fd59db774cfd255ca8cb9a">dev 8bccd0d</a>.</p>
+          <div class="code"><pre><code>git clone https://github.com/ImPanick/pantheon.git
+cd pantheon
+git checkout --detach 8bccd0d7870023b218fd59db774cfd255ca8cb9a</code></pre><button class="copy-code" type="button">Copy</button></div>
+          <h4>Check both files in a Unix shell</h4>
+          <div class="code"><pre><code>docker stack config -c deploy/swarm/pantheon-stack.yml &gt; /dev/null
+docker compose -f docker-compose.yml -f docker/swarm-vm-node.yml config --quiet</code></pre><button class="copy-code" type="button">Copy</button></div>
+          <p class="note">These checks read the configuration. CI checks the files without starting a Swarm stack. Verify the 0.3.0 images are available before deploying.</p>
+          <details>
+            <summary>Prepare the nodes</summary>
+            <p>Use a Swarm manager to label the data node. Restrict access to port 7000 first. The router listens on every interface. Follow the guide to prepare the data directories and deploy the stack.</p>
+            <p>On a separate KVM node, securely copy the pairing files to the same path and mount the shared projects folder. Start the Compose services after the stack creates the network. Use a model address reachable from the cluster.</p>
+          </details>
+          <details>
+            <summary>Database and shared storage</summary>
+            <p>One app instance uses SQLite by default. For multiple instances, supply PostgreSQL. Mount the same data and log directories on each app node using storage that supports file locks.</p>
+          </details>
+          <a class="textlink" href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/deployment.md#docker-swarm">Swarm deployment steps <svg aria-hidden="true"><use href="#ext"/></svg></a>
+        </section>
+        <section id="kubernetes">
+          <h3>Use Helm on K3s or K8s</h3>
+          <p>K3s and standard Kubernetes use the same chart. For a single K3s node, start with one app instance and the default local storage.</p>
+          <p class="note">Dev preview · Start in a new folder with Git and Helm 3. Get the chart from <a href="https://github.com/ImPanick/pantheon/tree/8bccd0d7870023b218fd59db774cfd255ca8cb9a">dev 8bccd0d</a>.</p>
+          <div class="code"><pre><code>git clone https://github.com/ImPanick/pantheon.git
+cd pantheon
+git checkout --detach 8bccd0d7870023b218fd59db774cfd255ca8cb9a</code></pre><button class="copy-code" type="button">Copy</button></div>
+          <h4>Check the chart in a Unix shell</h4>
+          <div class="code"><pre><code>helm lint --strict deploy/helm/pantheon
+helm template pantheon deploy/helm/pantheon &gt; /dev/null</code></pre><button class="copy-code" type="button">Copy</button></div>
+          <p class="note">Before installing, check cluster access, persistent storage and availability of the 0.3.0 images. CI ran on a single-node kind cluster. K3s still needs a separate test.</p>
+          <details>
+            <summary>Storage, database and secrets</summary>
+            <p>Keep the app and workstation on the same node with <a href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/deployment.md#k3s-specifically">K3s local-path storage</a>. Across nodes, projects need a shared volume. For multiple app instances, use PostgreSQL and ReadWriteMany volumes for both data and projects.</p>
+            <p>PostgreSQL handles messages between app instances by default. To use an external Redis server for those messages, set <code>PANTHEON_BUS_URL</code>. Put credentials in a Kubernetes Secret. See the <a href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/deployment.md#more-than-one-copy-on-kubernetes">replica settings</a> to override SQLite.</p>
+          </details>
+          <details>
+            <summary>Workstations with or without KVM</summary>
+            <p>The default VM pods need a device plugin that exposes <code>/dev/kvm</code>. Without it they can stay pending. For one node without KVM, use the <a href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/deploy/helm/pantheon/ci/no-kvm-values.yaml">container workstation settings</a> to turn off desktop and Android VMs.</p>
+          </details>
+          <a class="textlink" href="https://github.com/ImPanick/pantheon/blob/8bccd0d7870023b218fd59db774cfd255ca8cb9a/docs/deployment.md#kubernetes-and-k3s">Kubernetes and K3s installation steps <svg aria-hidden="true"><use href="#ext"/></svg></a>
+        </section>
+      </div>
+    </section>
+  </div>
+  <div class="night">
+  <section class="wrap split" id="questions">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details open><summary>Do I need a GPU?</summary><p>You can use a hosted model without a local GPU. For local inference, size memory and GPU capacity for the model you choose. Pantheon includes Compose overlays for NVIDIA and AMD.</p></details>
+      <details><summary>What does it cost?</summary><p>Pantheon is free and open source under AGPL-3.0-or-later. You cover your own hosting and any paid model API or external services you connect.</p></details>
+      <details><summary>Can I use it for more than code?</summary><p>Connect mail to triage your inbox and draft replies. Sync a CalDAV calendar, research a question or dictate notes with local voice tools. See the <a href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/README.md">feature list</a> for the full workspace.</p></details>
+      <details><summary>Does Pantheon make my model smarter?</summary><p>The model still determines how well your agent reasons. Pantheon gives it access to your chosen tools and a computer, and gives you a place to review the work.</p></details>
+      <details id="about"><summary>Where did Pantheon start?</summary><p>ImPanick started with Odysseus to explore how several agents could work together on DevOps tasks. Pantheon grew around the desktop those agents needed. <a href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/CREDITS.md">Project credits</a></p></details>
+    </div>
+  </section>
+  </div>
+  <section class="closing night" aria-label="Getting started">
+    <div class="wrap">
+      <h2>Try it <em>on your machine.</em></h2>
+      <p>Docker Compose includes the Linux desktop.</p>
+      <a class="btn btn-sun" href="#install">Get the commands <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer class="night">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Pantheon home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Pantheon</span></a>
+    <a href="#questions">FAQ</a>
+    <a href="contact/">Contact Pantheon</a>
+    <a href="#top">Back to top ↑</a>
+    <a href="#security">Security &amp; compliance</a>
+    <a href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/LEDGER.md">Proof ledger</a>
+    <a href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/SECURITY.md">Security policy</a>
+    <a href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/CONTRIBUTING.md">Contribute</a>
+    <a href="https://github.com/ImPanick/pantheon/issues">Report an issue</a>
+    <a href="https://github.com/ImPanick/pantheon">GitHub <svg aria-hidden="true"><use href="#ext"/></svg></a>
   </div>
 </footer>
 </body>

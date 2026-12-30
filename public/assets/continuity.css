@@ -1,0 +1,135 @@
+/* SPDX-License-Identifier: MIT
+   The document is the clock for the illustrations. Text and controls stay
+   in flow. Unsupported engines, no script, reduced motion and Pause share
+   one static composition. There is no scroll handler or time-based easing. */
+.transfer,.handoff,.exchange,.health { display:none }
+#features,.collaborative,.growth,#tools,.guide,.closing { position:relative }
+#tools { --over:#101621 }
+.growth { --over:#0d1723 }
+.guide { --over:#06080e }
+:is(#tools,.growth,.guide)::before {
+  content:""; display:block; position:absolute; inset:-1px 0 auto;
+  height:clamp(28px,3.25vw,52px); background:var(--over);
+  clip-path:ellipse(56% 90% at 50% 0%); pointer-events:none
+}
+.station { padding-top:clamp(74px,8.2vw,134px) }
+@media(max-width:900px) { .station { padding-top:88px } }
+.guide { padding-top:clamp(30px,4vw,62px) }
+.closing { background-image:none; overflow:clip }
+.closing::after {
+  content:""; position:absolute; inset:auto 0 0; height:clamp(166px,22.23vw,380px);
+  background:url("img/horizon.svg") no-repeat center bottom / max(100%,760px) auto;
+  pointer-events:none
+}
+
+/* The path that powers the workstation splits into three collaborators. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 50%) {
+  @media(prefers-reduced-motion:no-preference) {
+    html.js:not(.paused) {
+      .transfer,.handoff {
+        display:block; position:absolute; height:clamp(72px,9.5vw,154px);
+        inset:0 0 auto; overflow:clip; pointer-events:none;
+        view-timeline:--relay block;
+        mask-image:linear-gradient(transparent,#000 21%,#000 79%,transparent)
+      }
+      .handoff { transform:translateY(-48%) }
+      :is(.transfer,.handoff) svg { display:block; width:100%; height:100%; fill:none }
+      :is(.transfer,.handoff) path { vector-effect:non-scaling-stroke; stroke-linecap:round }
+      .wire { stroke:#679ec7; stroke-width:.85; opacity:.28 }
+      .lit { stroke:#ffc165; stroke-dasharray:100; stroke-width:1.5 }
+      .pulse { stroke:#fff3c9; stroke-dasharray:1 101; stroke-width:4 }
+      .stems { stroke-dasharray:100; stroke-width:1.25; opacity:.7 }
+      .heads { stroke-dasharray:1.1 101; stroke-width:4.5 }
+      .lit,.pulse,.stems,.heads {
+        animation:connect linear both;
+        animation-timeline:--relay;
+        animation-range:entry 10% cover 53%
+      }
+      .pulse,.heads { animation-name:carry }
+      .station figure,.flow figure,.paths,.apollo-band,.hero,.closing,
+      .infrastructure figure,.allocation,.triptych,.pipeline { view-timeline:--art block }
+      .hero #scene { animation:recede linear both; animation-timeline:--art; animation-range:exit 0% exit 82% }
+      .station img,.flow img,.paths img,.apollo-band img,.closing::after {
+        animation:arrive ease-out both;
+        animation-timeline:--art;
+        animation-range:entry 0% cover 49%
+      }
+      .station img { transform-origin:48% 74% }
+      .flow img { animation-name:branch; transform-origin:12% 50% }
+      .paths img { animation-name:balance }
+      .apollo-band img { animation-name:rise; animation-range:entry 0% cover 42% }
+      .closing::after { animation-name:home; animation-range:entry 0% entry 88% }
+      .editing svg {
+        animation:open-editor ease-out both;
+        animation-timeline:view();
+        animation-range:entry 0% entry 46%
+      }
+      :is(#tools,.growth,.guide) { view-timeline:--leaf block }
+      :is(#tools,.growth,.guide)::before {
+        animation:unfold ease-out both;
+        animation-timeline:--leaf;
+        animation-range:entry 0% cover 38%
+      }
+      .triptych img {
+        animation:lay-out ease-out both;
+        animation-timeline:--art;
+        animation-range:entry 0% cover 35%;
+        --lean:-9deg; --shift:14%
+      }
+      #agents img { --lean:0deg; --shift:0%; animation-range:entry 3% cover 39% }
+      #phone img { --lean:9deg; --shift:-14%; animation-range:entry 6% cover 43% }
+      .exchange { display:block }
+      .exchange path,.health {
+        display:block; stroke-dasharray:3 104;
+        animation:carry linear both;
+        animation-timeline:--art;
+        animation-range:entry 15% cover 31%
+      }
+      .exchange path+path { animation-range:cover 31% cover 48% }
+      .health { animation-range:entry 22% cover 47% }
+      .pipeline li::before {
+        animation:join linear both; transform-origin:left;
+        animation-timeline:--art;
+        animation-range:entry 0% cover 16%
+      }
+      .pipeline li:nth-child(2)::before { animation-range:cover 16% cover 26% }
+      .pipeline li:nth-child(3)::before { animation-range:cover 26% cover 36% }
+    }
+    @media(max-width:900px) {
+      html.js:not(.paused) {
+        .triptych article,.pipeline li { view-timeline:--item block }
+        .triptych :is(#agents,#documents,#phone) img {
+          animation-timeline:--item; animation-range:entry 0% cover 28%;
+          --shift:0%; --lean:6deg
+        }
+        .pipeline li:nth-child(n)::before { animation-timeline:--item; animation-range:entry 0% cover 24% }
+        .paths img { animation-range:entry 0% cover 28% }
+        .hero #scene { animation-range:exit 40% exit 98% }
+        .handoff { height:94px }
+        .handoff svg,.transfer svg { width:124%; margin-left:-12% }
+      }
+    }
+    @media(max-width:600px) {
+      html.js:not(.paused) .pipeline li:nth-child(n)::before {
+        animation-name:join-down; transform-origin:top; animation-range:entry 20% cover 31%
+      }
+    }
+  }
+}
+@keyframes connect { from { stroke-dashoffset:100 } to { stroke-dashoffset:0 } }
+@keyframes carry {
+  0% { stroke-dashoffset:5; opacity:0 }
+  10%,90% { opacity:1 }
+  100% { stroke-dashoffset:-101; opacity:0 }
+}
+@keyframes recede { to { transform:translateY(7%) scale(.86) } }
+@keyframes arrive { from { transform:perspective(1040px) rotateX(17deg) rotateY(-12deg) translateY(10%) scale(.87) } }
+@keyframes open-editor { from { clip-path:inset(0 0 0 82%) } to { clip-path:inset(0) } }
+@keyframes unfold { from { clip-path:ellipse(52% 103% at 47% 0%) } to { clip-path:ellipse(80% 4% at 50% 0%) } }
+@keyframes lay-out { from { transform:translate(var(--shift),19%) rotate(var(--lean)) scale(.86) } }
+@keyframes branch { from { transform:translateX(4%) scale(.92); clip-path:inset(0 86% 0 0) } to { transform:none; clip-path:inset(0) } }
+@keyframes balance { from { transform:translateY(14%) rotate(8deg) } }
+@keyframes rise { from { transform:translateY(11%) rotate(-27deg) scale(.86) } }
+@keyframes join { from { transform:scaleX(0) } }
+@keyframes join-down { from { transform:scaleY(0) } }
+@keyframes home { from { transform:translateY(41%) scale(1.16) } }

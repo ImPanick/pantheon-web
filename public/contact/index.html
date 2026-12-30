@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Pantheon</title>
+<meta name="description" content="Ask a question about Pantheon, report a bug or find the private security reporting instructions.">
+<meta name="theme-color" content="#06080e">
+<link rel="canonical" href="https://getpantheon.ai/contact/">
+<link rel="icon" href="../assets/img/pantheon-app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="contact.css">
+</head>
+<body class="night">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M5.18 12A11 11 0 0 1 26.82 12L25.74 12L16 7.82L6.26 12ZM16 10L30 16L2 16ZM4 18L28 18L28 20L4 20ZM5 20L8 20L8 26L5 26ZM11.33 20L14.33 20L14.33 26L11.33 26ZM17.67 20L20.67 20L20.67 26L17.67 26ZM24 20L27 20L27 26L24 26ZM2 26L30 26L30 28L2 28Z"/></symbol>
+</svg>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Pantheon home"><svg aria-hidden="true"><use href="#mark"/></svg>Pantheon</a>
+    <a href="../#install">Installation →</a>
+  </div>
+</header>
+<main class="wrap split" id="main">
+  <div>
+    <h1>Contact <em>Pantheon</em></h1>
+    <p>I’d love to hear what you’re building with Pantheon and where you’re getting stuck.</p>
+    <nav aria-label="Contact options">
+      <a href="https://github.com/ImPanick/pantheon/discussions">Ask a question on GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/ImPanick/pantheon/issues">Report a bug <span aria-hidden="true">↗</span></a>
+    </nav>
+    <p class="note">Both are public. Leave out personal details, keys and logs that contain private data.</p>
+    <p class="note">Found a security issue? Follow the <a href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/SECURITY.md#reporting-a-vulnerability">private reporting instructions</a>.</p>
+  </div>
+  <section class="paper" aria-labelledby="draft">
+    <svg class="stamp" viewBox="0 0 118 62" aria-hidden="true">
+      <g fill="none" stroke="currentColor">
+        <circle cx="86" cy="31" r="29"/><circle cx="86" cy="31" r="25"/>
+        <path d="M1 22q16 -9 32 0t32 0M1 30q16 -9 32 0t32 0M1 38q16 -9 32 0t32 0"/>
+      </g>
+      <use href="#mark" x="70" y="15" width="32" height="32"/>
+    </svg>
+    <h2 id="draft">Write a note</h2>
+    <p id="preview">Preview only. Nothing here is sent or saved by Pantheon. For now, use GitHub to get in touch.</p>
+    <div class="fields" role="group" aria-labelledby="draft" aria-describedby="preview">
+      <label>Name<input type="text" autocomplete="off" maxlength="100"></label>
+      <label>Reply email<input type="email" autocomplete="off" maxlength="254"></label>
+      <label>Topic<select><option>General question</option><option>Getting started</option><option>Team deployment</option><option>Feedback</option></select></label>
+      <label>Message<textarea rows="4" maxlength="3000" spellcheck="false"></textarea></label>
+      <button type="button" disabled>Sending unavailable</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -8,12 +8,10 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
 
-# Fonts, the vendored library and screenshots never change in place, so cache them hard.
+# Fonts, the vendored library and illustrations never change in place, so cache them hard.
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/vendor/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/img/*
-  Cache-Control: public, max-age=604800
-/apollo/media/*
   Cache-Control: public, max-age=604800
