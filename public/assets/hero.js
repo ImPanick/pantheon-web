@@ -289,7 +289,7 @@ for (const example of document.querySelectorAll(".demo figure")) {
     button.setAttribute("aria-busy", "true");
     try {
       if (!changed) {
-        const { draw } = await import("./plates.js");
+        const { draw } = await import("./plates.js?v=83ceb212bb13");
         if (!sheet) {
           sheet = document.createElement("canvas");
           sheet.width = 1000;

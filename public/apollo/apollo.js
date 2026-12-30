@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { draw } from "../assets/plates.js";
+import { draw } from "../assets/plates.js?v=83ceb212bb13";
 const orb = document.querySelector("#orb");
 const buttons = document.querySelectorAll(".moods button");
 function select(index) {
