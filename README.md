@@ -1,12 +1,15 @@
 # getpantheon.ai
 
-The public site for Pantheon: a landing page, the Apollo development preview and the install guide.
-It is plain HTML, CSS and JavaScript with no build step, served by Cloudflare as a Worker with
-static assets. Nothing here talks to a server, sets a cookie or tracks anyone.
+[getpantheon.ai](https://getpantheon.ai/) hosts the Pantheon product tour,
+Apollo development preview and installation guide. Cloudflare Pages serves
+plain HTML, CSS and JavaScript directly from `public/`. A push to `main` in
+`ImPanick/pantheon-web` automatically publishes the site. There is no build
+step, tracking or contact submission handler.
 
 ```
 pantheon-web/
-  wrangler.jsonc        Cloudflare config (assets-only Worker named "getpantheon")
+  wrangler.jsonc        optional static Worker configuration
+  tests/                local asset and browser checks
   public/               everything that gets served
     index.html          the landing page
     apollo/             the Apollo development preview
@@ -28,19 +31,16 @@ pantheon-web/
 
 ## Preview locally
 
-Any static server works. From the root of this repository in PowerShell:
+From the repository root, run the Pages emulator with Node and Wrangler.
+Open http://127.0.0.1:8795 to check routing, headers and the 404 page.
+The emulator does not reproduce the custom domain's CDN cache policy.
 
-```powershell
-cd public
-python -m http.server 8080
+```sh
+npx wrangler@4.177.0 pages dev public --ip 127.0.0.1 --port 8795
 ```
 
-Then open http://localhost:8080. To run it exactly as Cloudflare will (headers, 404 handling),
-use Wrangler instead, which needs Node:
-
-```powershell
-npx wrangler dev
-```
+For a quick layout check without Pages headers, use
+`python -m http.server 8080 --bind 127.0.0.1 --directory public`.
 
 ## How the illustrations work
 
@@ -77,6 +77,46 @@ a 1000 by 700 canvas. For deployment, call `render(canvas, 1, small)` from
 
 ## Verify a change
 
+### Check the asset versions
+
+A returning visitor can receive new HTML while Chromium still has four hours
+of freshness left on an old script from the custom domain. Keep the cache
+headers in `public/_headers` and give each changed script or stylesheet a
+fresh URL. A hard reload can hide this bug.
+
+Run `python tests/asset_versions.py` with Python 3.10 or newer. It checks the
+local HTML references, literal module imports and CSS imports. Each URL uses
+`?v=` followed by the first 12 lowercase hex characters of the file's SHA-256.
+The vendored Three.js file is immutable and must never change in place.
+
+Fix mismatches using the expected values the check prints. Start with imported
+files. For example, a change to `plates.js` requires updating its imports in
+`hero.js` and `apollo.js`, then updating the HTML links to both modules.
+Run the check again until all references pass.
+
+### Test a returning visitor
+
+Use a full Git checkout and an isolated Python environment. To use an installed
+browser, skip the browser download and append `--chromium /path/to/chromium`
+to the test command.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/cache_reload.py
+```
+
+The test serves archived files on a loopback origin with revalidated HTML
+and a four-hour browser cache for JS and CSS. It loads `2820e9d`, switches
+to the unversioned `3d9e1b7` and checks that ordinary reload really reuses
+stale scripts and breaks the controls. It then tests upgrades from each
+revision to the working tree. Both must switch guide and host tabs and let
+a visitor take control of the workstation and hand it back. These checks
+use Chromium's HTTP cache without interception. They model the observed
+headers and cannot recover a particular visitor's old cache.
+
+### Review the site
+
 - Use local Wrangler to review the homepage, `/apollo/` and a missing route.
   Check the network panel for first-party assets only and the console for CSP errors.
 - Open all eight atlas links with a keyboard and try each interactive example.
@@ -109,8 +149,7 @@ Check phone layout, direct reloads and Back after each change.
 ## Contact
 
 `public/contact/index.html` is a static page. Check both `/contact` and
-`/contact/` in Wrangler. This Worker uses
-[static asset routing](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/).
+`/contact/` using [Pages file routing](https://developers.cloudflare.com/pages/configuration/serving-pages/).
 Multiple pages share one deployment. The preview has no form action, script,
 storage or submission handler. The button is disabled. GitHub Issues and
 Discussions are public. Route security reports through the security policy.
@@ -120,10 +159,10 @@ sender identity and delivery service, plus a retention period and privacy notice
 Keep recipient configuration and provider credentials out of public files.
 Choose one implementation for a later, separately approved change.
 
-- On this Worker add a same-origin POST handler with a secret binding for delivery.
-  Keep the asset routes intact. Set response headers on the handler itself.
-- If hosted on Pages instead, use a [Pages Function](https://developers.cloudflare.com/pages/tutorials/forms/)
-  for the same endpoint. A functions folder alone does nothing on this Worker.
+- On Pages use a [Pages Function](https://developers.cloudflare.com/pages/tutorials/forms/)
+  for a same-origin POST endpoint. Set response headers on the handler itself.
+- For a separate Worker deployment, implement the same endpoint in the Worker
+  and preserve the static asset routes.
 
 Validate origin, size, topic, email and field lengths server-side. Reject header
 injection. Rate-limit requests, add a spam trap and consider Turnstile with
@@ -156,29 +195,36 @@ operator supplies, and controls documented in dev only. Review docs/hipaa-ready.
 and docs/audit-trail.md on that dev revision. Never infer certification or audit
 results from software features. Recheck both product pins before publication.
 
-A future product tour can live in `public/look/index.html`. The existing Worker
+A future product tour can live in `public/look/index.html`. Pages
 serves directory indexes and handles direct reloads at `/look/`. This version has
 no gallery or gallery links. Only add current, reviewed captures with source
 and licence information.
 
-## Put it on getpantheon.ai
+## Publish on Cloudflare Pages
 
-This is a one-time setup in the Cloudflare dashboard. After it, every push to the chosen branch
-redeploys the site.
+The Git-connected Pages project is `getpantheon`. It uses the repository root,
+no framework or build command, output directory `public/` and production branch
+`main`. Pages serves both [getpantheon.pages.dev](https://getpantheon.pages.dev/)
+and [getpantheon.ai](https://getpantheon.ai/). Keep tests and tooling outside
+`public/`.
 
-1. Open **Workers & Pages** and choose **Create application**.
-2. Pick **GitHub**, sign in if asked, and choose the `ImPanick/pantheon-web` repository.
-3. Set the Worker name to `getpantheon`. It has to match `name` in `wrangler.jsonc` or the build fails.
-4. In the build settings, leave **Root directory** and **Build command** empty.
-   **Deploy command** stays `npx wrangler deploy`. The production branch is `main`.
-5. Choose **Save and Deploy**. The site comes up on a `*.workers.dev` address first.
-6. In the Worker, go to **Settings**, then **Domains & Routes**, choose **Add**, then **Custom Domain**,
-   and enter `getpantheon.ai`. Do the same for `www.getpantheon.ai` if you want it.
-   If an old DNS record already points `getpantheon.ai` somewhere, delete it first or the add fails.
-7. To change which branch deploys, open **Settings**, then **Build**, and set **Git branch**.
+1. Run the local checks above before updating `main`. A push triggers production.
+2. Compare `git rev-parse HEAD` with the production commit. Wait for that
+   commit's **Cloudflare Pages** check to succeed and open its deployment URL.
+3. Run `python tests/cache_reload.py --live` to load and normally reload each
+   public host in Chromium. This read-only check uses the current deployment.
+   The local regression covers upgrades from earlier releases.
+4. Confirm `/`, `/apollo/` and `/contact/` serve the expected HTML, versioned
+   asset URLs and security headers. Check the contact button stays disabled.
+   If the hosts disagree, compare their responses with the deployment URL
+   and allow for propagation. For a confirmed regression, review a Git revert
+   of the offending change, then verify the replacement deployment.
 
-Workers rather than Pages because Cloudflare now points new static sites at Workers. Pages still works
-and the same `public` folder would deploy there unchanged.
+### Alternative static Worker
+
+`wrangler.jsonc` describes a standalone assets-only Worker. Use
+`npx wrangler dev` to preview that alternative. Reserve `npx wrangler deploy`
+for a separately approved Worker deployment. Pages publishes directly from Git.
 
 ## Rules for the copy
 
