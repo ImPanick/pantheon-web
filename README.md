@@ -49,6 +49,13 @@ scene follows the links in their DOM order. Two draw calls trace recurring signa
 through the workspace while the atlas is visible. The 30-second cycle responds
 to focus and pointer changes. It targets up to 30 fps or 20 on small screens.
 There is one WebGL2 context, with a drawing buffer capped at 1440 by 1224.
+Roughly one in seven background stars twinkles. The atlas shader uses the
+existing clock. On the illustrated plates, eight groups of highlights follow
+the original seeded points behind the artwork. Their CSS opacity cycles
+run only while the scene is visible and motion is enabled. The horizon uses
+every seventh circle in each wing of `horizon.svg`. Keep those coordinates
+in `assets/stars.js` aligned when regenerating the illustrations.
+
 The artwork shows relationships between features. No model metrics feed it.
 
 The workstation and workflow examples use one reusable offscreen drawing

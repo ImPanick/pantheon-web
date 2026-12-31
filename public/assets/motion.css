@@ -24,6 +24,15 @@
   .cluster .small { display:block }
 }
 
+/* Behind the transparent artwork, so a star never shines through a screen,
+   cursor or service. The SVG paths have round caps just a few pixels wide. */
+.starlight { fill:none; stroke-width:3.2; stroke-linecap:round; pointer-events:none }
+.starlight g { opacity:0 }
+.plate>img,.cluster canvas { position:relative }
+.triptych .starlight path { stroke:#6b452a }
+#scene .starlight { stroke-width:2.3 }
+#scene.live .starlight { display:none }
+
 /* Positions refer to the matching 800 x 560 illustration. */
 .monitor { --x:62.75%; --y:50% }
 .alternate .monitor { --x:36.75%; --y:34.82%; --light:#80ceff }
@@ -89,7 +98,16 @@
   .pipeline.playing li:nth-child(2) svg { animation-delay:-6s }
   .pipeline.playing li:nth-child(3) svg { animation-delay:-4s }
   .pipeline.playing li:nth-child(4) svg { animation-delay:-2s }
-  #scene.playing:not(.live) img { animation:starlight 7s ease-in-out infinite }
+  :where(.playing,.cluster:has(>canvas.playing))>.starlight g {
+    animation:twinkle 5.3s ease-in-out -1.1s infinite
+  }
+  .starlight g:nth-child(2) { animation-duration:6.7s; animation-delay:-4.2s }
+  .starlight g:nth-child(3) { animation-duration:4.6s; animation-delay:-.3s }
+  .starlight g:nth-child(4) { animation-duration:7.1s; animation-delay:-2.1s }
+  .starlight g:nth-child(5) { animation-duration:5.8s; animation-delay:-4.8s }
+  .starlight g:nth-child(6) { animation-duration:4.9s; animation-delay:-1.8s }
+  .starlight g:nth-child(7) { animation-duration:6.3s; animation-delay:-5.3s }
+  .starlight g:nth-child(8) { animation-duration:7.9s; animation-delay:-3.7s }
 }
 @keyframes travel {
   0% { stroke-dashoffset:5; opacity:0 }
@@ -104,4 +122,7 @@
 @keyframes caret { 0%,100% { opacity:.72 } 42% { opacity:1; filter:drop-shadow(0 0 4px currentColor) } }
 @keyframes memory { 0%,100% { fill:#ffc066 } 50% { fill:#ffe6a8 } }
 @keyframes role { 0%,28%,100% { color:#84410e } 14% { color:#bd641b; transform:translateY(-3px) } }
-@keyframes starlight { 0%,100% { opacity:.87 } 50% { opacity:1 } }
+@keyframes twinkle {
+  0%,76%,100% { opacity:0 }
+  35% { opacity:.68 }
+}

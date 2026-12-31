@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 // One request arrives on a desktop. Trace the interfaces that can be moved
 // to separate hosts. No network activity and no hidden animation loop.
-import { sequence, still } from "./motion.js?v=f8a3729adaf7";
+import { rackStars } from "./stars.js?v=43abb7dbd435";
+import { sequence, still } from "./motion.js?v=5201dfcf63f2";
 const TAU = 2 * Math.PI;
 const ease = (a,b,u) => {
   const t = Math.max(0,Math.min(1,(u-a)/(b-a)));
@@ -92,14 +93,11 @@ export function render(canvas, t, small, returning=false) {
     dot(0,-38,2,cream);
     c.restore();
   }
-  let seed=44;
-  const random=()=> (seed=seed*16807%2147483647)/2147483647;
   const split=ease(.28,.78,t);
-  for(let i=0;i<540;i++){
-    const x=random()*w, y=random()*(floor+40);
-    const outside=Math.abs(mid-x)>w*.23;
-    c.globalAlpha=(outside?.3+split*.7:1)*random()*.63;
-    dot(x,y,.25+random()*1.07,i%7?ice:gold);
+  for(const star of rackStars(small)){
+    const outside=Math.abs(mid-star.x)>w*.23;
+    c.globalAlpha=(outside?.3+split*.7:1)*star.alpha;
+    dot(star.x,star.y,star.size,star.warm?gold:ice);
   }
   c.globalAlpha=1;
   const outer=small?110:192, r=small?63:84;

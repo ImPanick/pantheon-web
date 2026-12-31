@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 // An illustrated section through the Pantheon dome, viewed from its oculus.
 // The eight junctions follow the links in index.html. No usage or model data.
-import { still, sequence, watch } from "./motion.js?v=f8a3729adaf7";
+import { atlasStars, lightPoster } from "./stars.js?v=43abb7dbd435";
+import { still, sequence, watch } from "./motion.js?v=5201dfcf63f2";
 
 const host = document.querySelector("#scene");
 let playing = false, failed = false, loading = false;
@@ -21,7 +22,9 @@ function fallback() {
 }
 
 function fail() {
+  if (failed) return;
   failed = true;
+  lightPoster(host);
   fallback();
 }
 
@@ -184,11 +187,11 @@ function build(THREE, canvas, context) {
       prev = p;
     }
   }
-  for (let i = 0; i < 2400; i++) {
-    const r = 76 + random() * 277;
-    const p = polar(random() * tau, r, noise() * 120);
-    vertex(points, p, i % 3 ? ice : sun, random() * Math.min(1, (351 - r) / 100), 1 + 2 * random() ** 3);
-  }
+  atlasStars((x, y, z, warm, alpha, size, i) => {
+    // Negative phases never carry route signals. -2 is steady starlight.
+    const phase = i % 7 === 0 ? -3 - i % 4 : -2;
+    vertex(points, xyz(x, y, z), warm ? sun : ice, alpha, size, phase);
+  });
 
   for (let k = 0; k < 5; k++) {
     let prev;
@@ -230,7 +233,12 @@ function build(THREE, canvas, context) {
           vec3 c = mix(tint.rgb, vec3(1.,.72,.34), max(pulse, selected));
           vColor = vec4(c, tint.a * (1. + 3. * pulse + 2. * selected));
           if (params.x == 0.) vColor.a *= clamp(scale, .52, 1.45);
-          else if (params.y < 0.) vColor.a *= .94 + .28 * sin(position.x + clock * 1.04719755);
+          // Four to seven whole cycles keep the 30-second clock seamless.
+          else if (params.y < -2.) {
+            float wave = sin(position.x + position.y * .7 + clock * .20943951 * (1. - params.y));
+            vColor.a *= 1. + .67 * wave;
+          }
+          else if (params.y == -1.) vColor.a *= .94 + .28 * sin(position.x + clock * 1.04719755);
           gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
           gl_PointSize = max(1., params.x * scale * (1. + pulse * .8));
         }`,
@@ -275,7 +283,7 @@ for (const example of document.querySelectorAll(".demo figure")) {
     button.setAttribute("aria-busy", "true");
     try {
       if (!changed) {
-        const { draw } = await import("./plates.js?v=83ceb212bb13");
+        const { draw } = await import("./plates.js?v=3f9422e031ae");
         if (!sheet) {
           sheet = document.createElement("canvas");
           sheet.width = 1000;

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Illustrated instruments for Pantheon. Positions use an 800 by 560 drawing plane.
 // The same drawing functions produce the no-JS plates and the interactive states.
+import { plateStars, randomFrom } from "./stars.js?v=43abb7dbd435";
 const { PI, sin, cos, pow, exp } = Math;
 const turn = 2 * PI;
 const gold = "#ffc068", hot = "#ff943e", pale = "#fff0c5", ice = "#88c5ff";
@@ -13,8 +14,7 @@ export function draw(canvas, name, mode = 0) {
   c.setTransform(canvas.width / 800, 0, 0, canvas.height / 560, 0, 0);
   c.clearRect(0, 0, 800, 560);
   c.lineJoin = c.lineCap = "round";
-  let seed = 3291;
-  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const random = randomFrom(3291);
   const jitter = () => random() * 2 - 1;
 
   function path(points, color, width = 1, opacity = 1, fill) {
@@ -67,11 +67,7 @@ export function draw(canvas, name, mode = 0) {
     });
   }
   function field() {
-    range(940, () => {
-      const a = random()*turn, r = random() ** .58;
-      const x = 400 + 393*r*cos(a), y = 280 + 277*r*sin(a);
-      dot(x,y,.38 + random()**3*1.25,random()<.8 ? ice : gold,(1-r*r)*.8);
-    });
+    plateStars(random, (x, y, size, warm, alpha) => dot(x, y, size, warm ? gold : ice, alpha));
     for (let i=0; i<10; i++) star(135+random()*520,74+random()*406,1+random()*1.8,i%3 ? ice : gold);
   }
 

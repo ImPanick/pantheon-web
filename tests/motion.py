@@ -52,7 +52,20 @@ def check(page, url):
     pause.click()
     expect(state).to_have_text("Single-host setup")
 
+    center(".workflow")
+    layers = page.locator(".workflow .starlight g")
+    expect(layers.first).to_be_attached()
+    read = "groups => groups.map(g => Number(getComputedStyle(g).opacity))"
+    first = layers.evaluate_all(read)
+    page.wait_for_timeout(700)
+    changes = [b - a for a, b in zip(first, layers.evaluate_all(read))]
+    assert min(changes) < -.03 and max(changes) > .03, "Expected independent star fades"
+    pause.click()
+    assert not any(layers.evaluate_all(read)), "Paused highlights are still visible"
+    pause.click()
     center(".monitor")
+    page.wait_for_function("""() => !document.querySelector('.workflow .starlight')
+        .getAnimations({subtree:true}).length""")
     expect(page.locator(".monitor.playing")).to_be_in_viewport()
     page.emulate_media(reduced_motion="reduce")
     expect(pause).to_be_hidden()

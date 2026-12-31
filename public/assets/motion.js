@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+import { lightPlate, lightRacks, lightHorizon } from "./stars.js?v=43abb7dbd435";
+
 // Both the overview and the Apollo article use one motion control per page.
 const toggle = document.querySelector("#motion");
 const preference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -7,6 +9,11 @@ export const still = () => preference.matches || toggle.classList.contains("paus
 
 function sync(element, scene) {
   const playing = scene.visible && !document.hidden && !still();
+  if (playing) {
+    if (element.matches(".plate")) lightPlate(element);
+    if (element.matches(".cluster canvas")) lightRacks(element.parentElement);
+    if (element.matches(".closing")) lightHorizon(element);
+  }
   element.classList.toggle("playing", playing);
   scene.update(playing);
 }

@@ -16,12 +16,14 @@
 @media(max-width:900px) { .station { padding-top:88px } }
 .guide { padding-top:clamp(30px,4vw,62px) }
 .closing { background-image:none; overflow:clip }
-.closing::after {
-  content:""; position:absolute; inset:auto 0 0; height:clamp(169px,22.23vw,380px);
+.closing::after,.closing>.starlight {
+  position:absolute; inset:auto 0 0; height:clamp(169px,22.23vw,380px);
   max-width:1710px; margin-inline:auto;
   mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
-  background:url("img/horizon.svg") no-repeat center bottom / max(100%,760px) auto;
-  pointer-events:none
+  width:100%; pointer-events:none
+}
+.closing::after {
+  content:""; background:url("img/horizon.svg") no-repeat center bottom / max(100%,760px) auto
 }
 
 /* The path that powers the workstation splits into three collaborators. */
@@ -51,7 +53,7 @@
       .station figure,.flow figure,.paths,.apollo-band,.hero,.closing,
       .infrastructure figure,.allocation,.triptych,.pipeline { view-timeline:--art block }
       .hero #scene { animation:recede linear both; animation-timeline:--art; animation-range:exit 0% exit 82% }
-      .station .plate,.flow .plate,.paths .plate,.apollo-band img,.closing::after {
+      .station .plate,.flow .plate,.paths .plate,.apollo-band img,.closing::after,.closing>.starlight {
         animation:arrive ease-out both;
         animation-timeline:--art;
         animation-range:entry 0% cover 49%
@@ -60,7 +62,7 @@
       .flow .plate { animation-name:branch; transform-origin:12% 50% }
       .paths .plate { animation-name:balance }
       .apollo-band img { animation-name:rise; animation-range:entry 0% cover 42% }
-      .closing::after { animation-name:home; animation-range:entry 0% entry 88% }
+      .closing::after,.closing>.starlight { animation-name:home; animation-range:entry 0% entry 88% }
       .editing svg {
         animation:open-editor ease-out both;
         animation-timeline:view();
