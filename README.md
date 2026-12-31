@@ -23,7 +23,7 @@ pantheon-web/
       topology.js       desktop and team deployment illustration
       plates.js         procedural illustrations for the examples and Apollo
       vendor/           three.js r170 (MIT)
-      fonts/            Geist, Geist Mono, Instrument Serif (OFL)
+      fonts/            Geist, Geist Mono, Instrument Serif, Marcellus (OFL)
       img/              illustrations and static atlas posters
   licenses/             licence texts for the fonts and three.js
   LICENSE               MIT, for the site's own code
@@ -241,4 +241,5 @@ for a separately approved Worker deployment. Pages publishes directly from Git.
 | --- | --- | --- |
 | `public/assets/vendor/three.module.min.js` | three.js 0.170.0 | MIT, `licenses/three.js-MIT-LICENSE.txt` |
 | `public/assets/fonts/Geist-*.woff2`, `GeistMono-*.woff2` | Geist by Vercel | SIL OFL 1.1, `licenses/Geist-OFL.txt` |
+| `public/assets/fonts/Marcellus-Regular.woff2` | Marcellus by Brian J. Bonislawsky, Astigmatic. Unmodified Latin 400 WOFF2 from [Fontsource 6.0.0](https://www.npmjs.com/package/@fontsource/marcellus/v/6.0.0) | SIL OFL 1.1, `licenses/Marcellus-OFL.txt` |
 | `public/assets/fonts/InstrumentSerif-*.woff2` | Instrument Serif | SIL OFL 1.1, `licenses/InstrumentSerif-OFL.txt` |

@@ -1,13 +1,13 @@
 /* SPDX-License-Identifier: MIT */
 main.split { grid-template-columns:1fr 1.1fr; padding-block:clamp(54px,7vw,106px) }
-h1 { font-size:clamp(60px,6.65vw,104px); text-wrap:balance }
+h1 { font-size:clamp(50px,5.6vw,82px); text-wrap:balance }
 main nav { margin:42px 0 0; border-bottom:1px solid var(--line) }
 main nav a { border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; padding:14px 0 }
 main nav span { color:var(--accent); font-size:22px }
 .split>div:first-child .note { margin-top:16px; max-width:50ch }
 .paper { position:relative; padding:clamp(28px,3.7vw,58px); border-radius:6px }
 .stamp { position:absolute; top:7%; right:7%; width:21%; height:auto; color:var(--accent); transform:rotate(-9deg) }
-h2 { font-size:clamp(40px,3.65vw,58px); max-width:76% }
+h2 { font-size:clamp(32px,3.1vw,48px); max-width:76% }
 .paper p { font-size:15px; margin:20px 0 26px }
 .fields { display:grid; gap:18px; grid-template-columns:1fr 1fr }
 label { display:grid; gap:6px; font-weight:500; font-size:15px; min-width:0 }
@@ -17,13 +17,13 @@ textarea { resize:vertical; min-height:86px }
 button:disabled { border-radius:5px; background:#ded8cd; color:#514c45; font-size:16px; padding:12px; cursor:not-allowed }
 @media(max-width:900px) {
   main.split { grid-template-columns:1fr; padding-block:42px; gap:38px }
-  h1 { font-size:clamp(44px,11vw,74px) }
+  h1 { font-size:clamp(37px,10.5vw,68px) }
   main nav { margin-top:26px }
   .stamp { top:20px; width:min(22%,102px) }
 }
 @media(max-width:510px) {
   .paper { padding:22px }
   .fields { grid-template-columns:1fr; gap:14px }
-  h2 { font-size:clamp(31px,9vw,40px) }
+  h2 { font-size:clamp(26px,8.2vw,36px) }
   .nav a:last-child { font-size:14px }
 }
