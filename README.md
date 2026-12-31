@@ -129,8 +129,11 @@ headers and cannot recover a particular visitor's old cache.
 - Open all eight atlas links with a keyboard and try each interactive example.
   Check the menu on phone screens. Confirm motion continues at rest and stops
   offscreen, on pause and in a background tab.
-- Scroll down and back across the workstation and editor. Check the line
-  reverses under the same gestures and the page stays usable when paused.
+- Run `python tests/transitions.py http://localhost:8080/` against the same
+  server. It resizes the page from ultrawide to phone and back, checks the
+  endpoints against the content, and scrolls both ways. The SVGs use CSS
+  pixels without a stretched viewBox. ResizeObserver updates the paths
+  when artwork or controls reflow. CSS scroll timelines drive the motion.
 - Test reduced motion at startup and while the page is running. With WebGL
   disabled or lost the poster and links remain. Without JavaScript every guide
   section and install method is readable and deployment has a static poster.

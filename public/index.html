@@ -22,9 +22,10 @@
 <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=29bbad538a97">
-<link rel="stylesheet" href="assets/continuity.css?v=61f980746e76">
+<link rel="stylesheet" href="assets/continuity.css?v=94c6cbdb4152">
 <link rel="stylesheet" href="apollo/lens.css?v=b1ac1b8d282d">
-<link rel="stylesheet" href="assets/motion.css?v=7c87f11b41c9">
+<link rel="stylesheet" href="assets/motion.css?v=a36afc8ad8e5">
+<script type="module" src="assets/continuity.js?v=62216968d7ed"></script>
 <script type="module" src="assets/motion.js?v=f8a3729adaf7"></script>
 <script type="module" src="apollo/apollo.js?v=e6befe238d25"></script>
 <script src="assets/site.js?v=49ecf442d6f0" defer></script>
@@ -103,18 +104,16 @@
     </div>
   </nav>
   <section class="night" id="features" aria-labelledby="station-heading">
-    <div class="transfer" aria-hidden="true">
-      <svg viewBox="0 0 1200 132" preserveAspectRatio="none">
-        <path class="wire" d="M952 0C952 94 268 30 268 132"/>
-        <path class="wire" d="M937 0C937 131 248 -12 248 132"/>
-        <path class="wire" d="M967 0C967 58 288 78 288 132"/>
-        <path class="wire" d="M961 0C961 147 253 -8 253 132"/>
-        <path class="wire" d="M941 0C941 47 280 91 280 132"/>
-        <path class="lit" pathLength="100" d="M952 0C952 94 268 30 268 132"/>
-        <path class="pulse" pathLength="100" d="M952 0C952 94 268 30 268 132"/>
-      </svg>
-    </div>
     <div class="wrap station spread demo" id="desktop">
+      <svg class="transfer" aria-hidden="true">
+        <path class="wire"/>
+        <path class="wire"/>
+        <path class="wire"/>
+        <path class="wire"/>
+        <path class="wire"/>
+        <path class="lit" pathLength="100"/>
+        <path class="pulse" pathLength="100"/>
+      </svg>
       <div class="prose">
         <h2 id="station-heading">Share the <em>keyboard.</em></h2>
         <p>Your checkout button stopped working. Ask the agent to fix it. When it opens the store in Firefox, click “Take over” and try the button yourself.</p>
@@ -132,21 +131,19 @@
     </div>
   </section>
   <section class="night collaborative" id="ide" aria-labelledby="code-title">
-    <div class="handoff" aria-hidden="true">
-      <svg viewBox="0 0 1200 156" preserveAspectRatio="none">
+    <div class="wrap">
+      <svg class="handoff" aria-hidden="true">
         <g class="stems">
-          <path pathLength="100" d="M273 3C273 112 826 -2 826 152" stroke="#8acaff"/>
-          <path pathLength="100" d="M273 3C273 156 888 -42 888 152" stroke="#ffbd60"/>
-          <path pathLength="100" d="M273 3C273 192 950 -85 950 152" stroke="#b9e0cf"/>
+          <path pathLength="100" stroke="#8acaff"/>
+          <path pathLength="100" stroke="#ffbd60"/>
+          <path pathLength="100" stroke="#b9e0cf"/>
         </g>
         <g class="heads">
-          <path pathLength="100" d="M273 3C273 112 826 -2 826 152" stroke="#8acaff"/>
-          <path pathLength="100" d="M273 3C273 156 888 -42 888 152" stroke="#ffbd60"/>
-          <path pathLength="100" d="M273 3C273 192 950 -85 950 152" stroke="#b9e0cf"/>
+          <path pathLength="100" stroke="#8acaff"/>
+          <path pathLength="100" stroke="#ffbd60"/>
+          <path pathLength="100" stroke="#b9e0cf"/>
         </g>
       </svg>
-    </div>
-    <div class="wrap">
       <div class="prose">
         <h2 id="code-title">Code together,<br><em>in the same file.</em></h2>
         <p>You’re adding up the cart while an agent works out the tax. A teammate writes the final line. In Pantheon’s shared editor, you can see each other type.</p>

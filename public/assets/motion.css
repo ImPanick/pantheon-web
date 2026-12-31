@@ -59,7 +59,8 @@
   .lens-link.playing::after { top:26% }
   .lens.playing:has([src*="lens-needs"])::after { content:none }
   .closing.playing::before {
-    top:auto; bottom:clamp(82px,11.2vw,191px); width:clamp(30px,4vw,75px);
+    /* The oculus sits 181/1440 of the illustration width above its base. */
+    top:calc(100% - clamp(95.5px,12.57vw,215px)); width:clamp(30px,4vw,75px);
     z-index:1; animation-duration:6s
   }
   .plate.playing .signal, svg.playing .signal, .team canvas.playing~svg .signal {

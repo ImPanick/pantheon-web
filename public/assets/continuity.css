@@ -3,7 +3,7 @@
    in flow. Unsupported engines, no script, reduced motion and Pause share
    one static composition. There is no scroll handler or time-based easing. */
 .transfer,.handoff,.exchange,.health { display:none }
-#features,.collaborative,.growth,#tools,.guide,.closing { position:relative }
+.station,.collaborative .wrap,.growth,#tools,.guide,.closing { position:relative }
 #tools { --over:#101621 }
 .growth { --over:#0d1723 }
 .guide { --over:#06080e }
@@ -17,7 +17,9 @@
 .guide { padding-top:clamp(30px,4vw,62px) }
 .closing { background-image:none; overflow:clip }
 .closing::after {
-  content:""; position:absolute; inset:auto 0 0; height:clamp(166px,22.23vw,380px);
+  content:""; position:absolute; inset:auto 0 0; height:clamp(169px,22.23vw,380px);
+  max-width:1710px; margin-inline:auto;
+  mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
   background:url("img/horizon.svg") no-repeat center bottom / max(100%,760px) auto;
   pointer-events:none
 }
@@ -26,26 +28,26 @@
 @supports (animation-timeline: view()) and (animation-range: entry 0% cover 50%) {
   @media(prefers-reduced-motion:no-preference) {
     html.js:not(.paused) {
+      /* Keep the SVG coordinate system in layout pixels. The curves can
+         reach past the section seam without scaling dashes or strokes. */
       .transfer,.handoff {
-        display:block; position:absolute; height:clamp(72px,9.5vw,154px);
-        inset:0 0 auto; overflow:clip; pointer-events:none;
-        view-timeline:--relay block;
-        mask-image:linear-gradient(transparent,#000 21%,#000 79%,transparent)
+        display:block; position:absolute; inset:0 0 auto;
+        width:100%; height:clamp(72px,9.5vw,154px); overflow:visible;
+        fill:none; stroke-linecap:round; pointer-events:none;
+        view-timeline:--relay block
       }
-      .handoff { transform:translateY(-48%) }
-      :is(.transfer,.handoff) svg { display:block; width:100%; height:100%; fill:none }
-      :is(.transfer,.handoff) path { vector-effect:non-scaling-stroke; stroke-linecap:round }
+      .handoff { top:clamp(-74px,-4.5vw,-36px) }
       .wire { stroke:#679ec7; stroke-width:.85; opacity:.28 }
       .lit { stroke:#ffc165; stroke-dasharray:100; stroke-width:1.5 }
-      .pulse { stroke:#fff3c9; stroke-dasharray:1 101; stroke-width:4 }
+      .pulse { stroke:#fff3c9; stroke-dasharray:1 110; stroke-width:4 }
       .stems { stroke-dasharray:100; stroke-width:1.25; opacity:.7 }
-      .heads { stroke-dasharray:1.1 101; stroke-width:4.5 }
+      .heads { stroke-dasharray:1 110; stroke-width:4.5 }
       .lit,.pulse,.stems,.heads {
         animation:connect linear both;
         animation-timeline:--relay;
         animation-range:entry 10% cover 53%
       }
-      .pulse,.heads { animation-name:carry }
+      .pulse,.heads { animation-name:lead }
       .station figure,.flow figure,.paths,.apollo-band,.hero,.closing,
       .infrastructure figure,.allocation,.triptych,.pipeline { view-timeline:--art block }
       .hero #scene { animation:recede linear both; animation-timeline:--art; animation-range:exit 0% exit 82% }
@@ -105,8 +107,7 @@
         .pipeline li:nth-child(n)::before { animation-timeline:--item; animation-range:entry 0% cover 24% }
         .paths .plate { animation-range:entry 0% cover 28% }
         .hero #scene { animation-range:exit 40% exit 98% }
-        .handoff { height:94px }
-        .handoff svg,.transfer svg { width:124%; margin-left:-12% }
+        .handoff { height:94px; top:-45px }
       }
     }
     @media(max-width:600px) {
@@ -117,6 +118,12 @@
   }
 }
 @keyframes connect { from { stroke-dashoffset:100 } to { stroke-dashoffset:0 } }
+/* The leading point ends at exactly the same distance as the line. */
+@keyframes lead {
+  0% { stroke-dashoffset:1; opacity:0 }
+  10%,90% { opacity:1 }
+  100% { stroke-dashoffset:-99; opacity:0 }
+}
 @keyframes carry {
   0% { stroke-dashoffset:5; opacity:0 }
   10%,90% { opacity:1 }
