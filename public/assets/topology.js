@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: MIT
 // One request arrives on a desktop. Trace the interfaces that can be moved
 // to separate hosts. No network activity and no hidden animation loop.
+import { sequence, still } from "./motion.js?v=f8a3729adaf7";
 const TAU = 2 * Math.PI;
 const ease = (a,b,u) => {
   const t = Math.max(0,Math.min(1,(u-a)/(b-a)));
   return t*t*(3-2*t);
 };
 const ice="#8acaff", blue="#396796", gold="#ffc064", cream="#fff1bb", ink="#090e19";
-export function render(canvas, t, small) {
+export function render(canvas, t, small, returning=false) {
   const c=canvas.getContext("2d");
   const w=small?680:1200,h=small?550:510;
   const mid=w/2, floor=small?370:336;
@@ -102,14 +103,14 @@ export function render(canvas, t, small) {
   }
   c.globalAlpha=1;
   const outer=small?110:192, r=small?63:84;
-  const landing=ease(.02,.25,t), pulse=ease(.23,.53,t);
+  const landing=ease(.02,.25,t), pulse=returning?1:ease(.23,.53,t);
   const glow=landing*(1-pulse);
   const expansion=ease(.37,.64,t);
   const transform=ease(.36,.57,t);
   const hit=floor-203;
   const dropY=18+(hit-18)*landing;
   if(!transform){
-    c.globalAlpha=1-pulse;
+    c.globalAlpha=(1-pulse)*ease(0,.045,t);
     line([[mid,dropY-72],[mid,dropY]],gold,1);
     line([[mid,dropY-35],[mid-8,dropY-2],[mid+8,dropY-2]],gold,1,cream);
     dot(mid,dropY,8,cream);
@@ -171,12 +172,11 @@ export function render(canvas, t, small) {
 
 const host=document.querySelector(".deployment");
 if(host) {
-  const motion=matchMedia("(prefers-reduced-motion: reduce)");
   const figure=host.querySelector("figure");
   const canvas=host.querySelector("canvas");
   const button=host.querySelector("button");
   const label=host.querySelector(".layout-state");
-  let active=false,started=false,running=false,frame=0,t=0,last=0;
+  let running=false, returning=false, t=0;
   function size(){
     const small=canvas.clientWidth<650;
     const pixels=Math.min(2,devicePixelRatio,1500/canvas.clientWidth);
@@ -186,62 +186,46 @@ if(host) {
       canvas.width=width;
       canvas.height=Math.round(width*(small?550/680:510/1200));
     }
-    render(canvas,t,small);
+    render(canvas,t,small,returning);
   }
-  function stop(){
-    cancelAnimationFrame(frame);
-    last=frame=0;
-  }
-  function paint(now){
-    frame=0;
-    if(last&&now-last<33) { frame=requestAnimationFrame(paint); return; }
-    if(last)t=Math.min(1,t+Math.min(now-last,130)/4400);
-    last=now;
-    size();
-    if(t<1)frame=requestAnimationFrame(paint);
-    else finish(1);
-  }
-  function finish(value){
-    stop();
-    running=false;
-    started=true;
+  function show(value, transition=false, reverse=false) {
+    running=transition;
+    returning=reverse;
     t=value;
     size();
-    label.textContent=value?"Example team deployment":"Single-host setup";
-    button.textContent=value?"Show one computer":"Show team deployment";
-  }
-  function update(){
-    if(motion.matches||document.querySelector("#motion.paused")){
-      if(!started||running)finish(1);
-      return;
-    }
-    if(document.hidden||!active)return stop();
-    if(!started){
-      started=running=true;
-      button.textContent="Skip transition";
-      label.textContent="Separating services";
-    }
-    if(running&&!frame)frame=requestAnimationFrame(paint);
+    const team=t===1;
+    figure.classList.toggle("team",team);
+    const state=transition ? (reverse?"Returning to one computer":"Separating services")
+      : team?"Example team deployment":"Single-host setup";
+    const action=transition?"Skip transition":team?"Show one computer":"Show team deployment";
+    if(label.textContent!==state) label.textContent=state;
+    if(button.textContent!==action) button.textContent=action;
   }
   if(canvas.getContext("2d")){
-    label.textContent="Single-host setup";
     canvas.hidden=false;
     button.hidden=false;
     figure.querySelector("picture").hidden=true;
+    const demo=sequence(canvas,16000,time=>{
+      if(time<4400) show(time/4400,true);
+      else if(time<13200) {
+        show(1);
+        return 13200-time;
+      } else if(time<15000) {
+        // Gather the racks without reversing the initial falling droplet.
+        show(1-.7*ease(13200,15000,time),true,true);
+      } else {
+        show(0,false,true);
+        return 16000-time;
+      }
+    },held=>{ if(!held) show(1); });
     new ResizeObserver(size).observe(canvas);
     button.addEventListener("click",()=>{
-      if(running)finish(1);
-      else if(t)finish(0);
-      else if(motion.matches||document.querySelector("#motion.paused"))finish(1);
-      else { started=false; active=true; update(); }
+      demo.hold();
+      if(running) show(returning?0:1);
+      else if(t) show(0);
+      else if(still()) show(1);
+      else demo.restart();
     });
-    document.addEventListener("visibilitychange",update);
-    motion.addEventListener("change",update);
-    document.querySelector("#motion").addEventListener("click",()=>queueMicrotask(update));
-    new IntersectionObserver(([entry])=>{
-      active=entry.isIntersecting && entry.intersectionRatio>=.35;
-      update();
-    },{threshold:[0,.35]}).observe(canvas);
     document.fonts.ready.then(size);
     size();
   }

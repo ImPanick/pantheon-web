@@ -21,13 +21,15 @@
 <link rel="preload" href="assets/fonts/Marcellus-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1a073db8fbf2">
-<link rel="stylesheet" href="assets/continuity.css?v=76f0b32db3d4">
+<link rel="stylesheet" href="assets/site.css?v=29bbad538a97">
+<link rel="stylesheet" href="assets/continuity.css?v=61f980746e76">
 <link rel="stylesheet" href="apollo/lens.css?v=b1ac1b8d282d">
+<link rel="stylesheet" href="assets/motion.css?v=7c87f11b41c9">
+<script type="module" src="assets/motion.js?v=f8a3729adaf7"></script>
 <script type="module" src="apollo/apollo.js?v=e6befe238d25"></script>
 <script src="assets/site.js?v=49ecf442d6f0" defer></script>
-<script type="module" src="assets/hero.js?v=1642b62b91d7"></script>
-<script type="module" src="assets/topology.js?v=b3625aeab863"></script>
+<script type="module" src="assets/hero.js?v=a935e0c09893"></script>
+<script type="module" src="assets/topology.js?v=5a54dfd02ac7"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -120,7 +122,7 @@
         <a class="textlink" href="#specs">Workstation requirements ↓</a>
       </div>
       <figure>
-        <img src="assets/img/monitor.webp" alt="An illustrated Linux workstation and the cursor you share with your agent." width="1000" height="700">
+        <span class="plate monitor"><img src="assets/img/monitor.webp" alt="An illustrated Linux workstation and the cursor you share with your agent." width="1000" height="700"></span>
         <figcaption>
           <button type="button" data-scene="monitor" data-back="Hand back" hidden>Take over</button>
           <span aria-live="polite">The agent is testing the store.</span>
@@ -178,17 +180,17 @@
       <h2 id="tasks-heading">What can you <em>hand off?</em></h2>
       <div class="triptych">
         <article id="documents">
-          <img src="assets/img/pages.webp" alt="" width="1000" height="700" loading="lazy">
+          <span class="plate pages"><img src="assets/img/pages.webp" alt="" width="1000" height="700" loading="lazy"><svg aria-hidden="true" viewBox="0 0 800 560"><path class="signal" pathLength="100" d="M296 221 Q354 239 406 255"/></svg></span>
           <h3>Draft a client brief</h3>
           <p>Turn a week of project notes into a brief for your client. Edit it beside the chat and export it to Word or PDF.</p>
         </article>
         <article id="agents">
-          <img src="assets/img/specialists.webp" alt="" width="1000" height="700" loading="lazy">
+          <span class="plate specialists"><img src="assets/img/specialists.webp" alt="" width="1000" height="700" loading="lazy"><svg aria-hidden="true" viewBox="0 0 800 560"><path class="signal" pathLength="100" d="M321 245 Q232 223 169 192"/></svg></span>
           <h3>Get a code review</h3>
           <p>Type <strong>@</strong> and pick a reviewer from the Code Health team. Each specialist comes with its own instructions and tools. You choose the model.</p>
         </article>
         <article id="phone">
-          <img src="assets/img/device.webp" alt="" width="1000" height="700" loading="lazy">
+          <span class="plate device"><img src="assets/img/device.webp" alt="" width="1000" height="700" loading="lazy"><svg aria-hidden="true" viewBox="0 0 800 560"><path class="signal" pathLength="100" d="M137 263 Q142 170 237 91"/></svg></span>
           <h3>Test a mobile checkout</h3>
           <p>Does the order form fit a phone screen? Ask the agent to try it in Firefox’s mobile view or on Android 15 with a <a href="#specs">compatible host</a>.</p>
         </article>
@@ -204,7 +206,7 @@
         <a class="textlink" href="https://github.com/ImPanick/pantheon/blob/0bf49e44541ef6ac188b0417fc106f1581f2aebc/README.md#L81-L87">See what workflows can do ↗</a>
       </div>
       <figure>
-        <img src="assets/img/workflow.webp" alt="A recurring site check branches to a success path or an alert." width="1000" height="700" loading="lazy">
+        <span class="plate workflow"><img src="assets/img/workflow.webp" alt="A recurring site check branches to a success path or an alert." width="1000" height="700" loading="lazy"><svg aria-hidden="true" viewBox="0 0 800 560"><path class="signal" pathLength="100" d="M139 256 H285 M400 241 C480 217 498 148 575 128"/><path class="signal failure" pathLength="100" d="M139 256 H285 M400 271 C480 294 498 354 575 374"/></svg></span>
         <figcaption>
           <button type="button" data-scene="workflow" data-back="Try a success" hidden>Try a failure</button>
           <span aria-live="polite">The store is up. No alert.</span>
@@ -223,7 +225,7 @@
           <h3>On your hardware</h3>
           <p>Connect a local model through Ollama, LM Studio, llama.cpp or vLLM. The model runs on your machine. Tools you connect can still send data elsewhere.</p>
         </div>
-        <img src="assets/img/endpoint.webp" alt="A project connected to a local inference server, with a hosted model shown separately." width="1000" height="700" loading="lazy">
+        <span class="plate endpoint"><img src="assets/img/endpoint.webp" alt="A project connected to a local inference server, with a hosted model shown separately." width="1000" height="700" loading="lazy"><svg aria-hidden="true" viewBox="0 0 800 560"><path class="signal" pathLength="100" d="M395 390 C343 393 236 281 202 226"/></svg></span>
         <div>
           <h3>With a provider</h3>
           <p>You don’t need a GPU to use a hosted model. Its provider receives your prompt and the context you send with it. Check the fees and data policy first.</p>
@@ -252,6 +254,10 @@
               <path d="M134 123C237 55 311 55 426 123M134 123C237 191 311 191 426 123" stroke-dasharray="4 6"/>
               <path d="M185 236H375M185 228V244M375 228V244"/>
               <rect class="budget" x="50" y="260" width="460" height="38" rx="3"/>
+            </g>
+            <g class="question" aria-hidden="true">
+              <path class="signal" pathLength="100" d="M134 123C237 55 311 55 426 123"/>
+              <path class="signal" pathLength="100" d="M426 123C311 191 237 191 134 123"/>
             </g>
             <g class="exchange" fill="none" stroke-linecap="round" stroke-width="6">
               <path pathLength="100" d="M134 123C237 55 311 55 426 123" stroke="#8acaff"/>
@@ -299,6 +305,11 @@
             <text x="464" y="76" fill="#ffc366">Apollo</text>
             <text x="360" y="174">Vault login</text>
             <text x="371" y="308" fill="#ffc366">Host access</text>
+          </g>
+          <g class="probe" aria-hidden="true">
+            <path class="signal" pathLength="100" d="M407 68H187"/>
+            <path class="signal" pathLength="100" d="M187 68H407"/>
+            <path class="signal plan" pathLength="100" d="M433 95V135 M434 197V264H332"/>
           </g>
           <path class="health" d="M433 68H187" fill="none" stroke="#fff0c2" pathLength="100" stroke-width="7" stroke-linecap="round"/>
           <g fill="#ffc062"><circle cx="187" cy="68" r="6"/><circle cx="434" cy="135" r="6"/><circle cx="332" cy="264" r="6"/></g>
@@ -414,7 +425,17 @@
           <source media="(max-width:710px)" srcset="assets/img/deployment-small.webp">
           <img src="assets/img/deployment.webp" alt="Example deployment with a browser reaching Pantheon via HTTPS, a separate model server and an Ubuntu workstation VM." width="1800" height="765" loading="lazy">
         </picture>
-        <canvas hidden aria-hidden="true"></canvas>
+        <div class="cluster">
+          <canvas hidden aria-hidden="true"></canvas>
+          <svg class="wide" viewBox="0 0 1200 510" aria-hidden="true">
+            <path class="signal" pathLength="100" d="M600 65V119 M600 256 C464 365 328 423 192 320"/>
+            <path class="signal" pathLength="100" d="M600 65V119 M600 256 C736 365 872 423 1008 320"/>
+          </svg>
+          <svg class="small" viewBox="0 0 680 550" aria-hidden="true">
+            <path class="signal" pathLength="100" d="M340 65V168 M340 290 C263 399 187 457 110 354"/>
+            <path class="signal" pathLength="100" d="M340 65V168 M340 290 C417 399 493 457 570 354"/>
+          </svg>
+        </div>
         <figcaption>
           <span class="layout-state">Example team deployment</span>
           <button type="button" hidden>Show team deployment</button>

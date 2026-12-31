@@ -198,7 +198,8 @@ html:not(.js) .panel { margin-top:26px }
 .triptych,.paths { display:grid; grid-template-columns:repeat(3,1fr); column-gap:5% }
 .triptych { margin-top:40px }
 .triptych article { border-top:1px solid var(--line) }
-.triptych img { filter:invert(1) hue-rotate(180deg) saturate(1.25) contrast(1.17); mix-blend-mode:multiply; margin:12px auto 24px; max-width:382px }
+.triptych .plate img { filter:invert(1) hue-rotate(180deg) saturate(1.25) contrast(1.17) }
+.triptych .plate { margin:12px auto 24px; max-width:382px }
 .triptych h3,.paths h3 { font-size:clamp(22px,2.25vw,34px); line-height:1.18 }
 .triptych p,.paths p,.responsibility p { margin-top:15px; text-wrap:pretty }
 .flow .prose>p:first-of-type { color:#ebcc99 }
@@ -243,13 +244,13 @@ dd { color:var(--muted); text-wrap:pretty }
   .station { padding-top:65px }
   .triptych { grid-template-columns:1fr; gap:26px }
   .triptych article { display:grid; align-items:center; grid-template-columns:32% 1fr; column-gap:6%; padding-top:24px }
-  .triptych img { margin:0; grid-area:1/1/3/2 }
+  .triptych .plate { margin:0; grid-area:1/1/3/2 }
   .triptych p { align-self:start; margin-top:10px }
   .triptych h3,.paths h3 { font-size:clamp(25px,4.25vw,29px) }
   .triptych h3 { align-self:end }
   .assignments,.routes,.trust { max-width:640px }
   .paths { grid-template-columns:1fr 1fr; gap:20px 6% }
-  .paths img { grid-area:1/1/2/3; max-width:380px; margin:auto }
+  .paths .plate { grid-area:1/1/2/3; max-width:380px; margin:auto }
   .paths>div { align-self:start }
   .trust .trust-intro { gap:18px }
   .trust aside { grid-template-columns:1fr; gap:12px; padding:24px }
@@ -269,11 +270,11 @@ dd { color:var(--muted); text-wrap:pretty }
   .spread figcaption button { padding:9px 13px }
   .triptych { margin-top:27px }
   .triptych article { column-gap:3%; grid-template-columns:1fr 29% }
-  .triptych img { grid-area:1/2; width:124%; margin-left:-8% }
+  .triptych .plate { grid-area:1/2; width:124%; margin-left:-8% }
   .triptych h3 { align-self:center; font-size:clamp(21px,5.8vw,29px) }
   .triptych p { grid-column:1/-1 }
   .paths,.responsibility { grid-template-columns:1fr; gap:25px }
-  .paths img { grid-column:1 }
+  .paths .plate { grid-column:1 }
   .paths p { margin-top:8px }
   .routes { text-align:left }
   .ledger dl>div,.trust dl>div { grid-template-columns:1fr; gap:6px; padding-block:18px }

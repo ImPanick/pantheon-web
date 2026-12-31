@@ -45,24 +45,28 @@ For a quick layout check without Pages headers, use
 ## How the illustrations work
 
 Every link in the atlas is a regular section anchor. The opening Three.js
-scene follows the links in their DOM order. Its two draws trace paths through
-the workspace for a few seconds, then respond to focus and pointer changes.
+scene follows the links in their DOM order. Two draw calls trace recurring signals
+through the workspace while the atlas is visible. The 30-second cycle responds
+to focus and pointer changes. It targets up to 30 fps or 20 on small screens.
 There is one WebGL2 context, with a drawing buffer capped at 1440 by 1224.
 The artwork shows relationships between features. No model metrics feed it.
 
 The workstation and workflow examples use one reusable offscreen drawing
 surface when a visitor changes the example. The IDE brings three edits into
-one shared function. The model budget and Network examples change only on
-request. The single-host to team illustration uses a 2D canvas and runs once
-as it enters view. The visitor can skip or replay it. No code drives scrolling
-except ordinary link and tab navigation.
+one shared function. The deployment illustration uses a 2D canvas. Both
+pause briefly at the finished example before repeating. Choosing a final
+edit or a deployment view holds that choice until the visitor restarts it.
+Light follows the selected workflow branch, model exchange and Network
+path. Only a visitor can change those examples or trigger an Apollo request.
+No code drives scrolling except ordinary link and tab navigation.
 
 In supporting browsers, CSS view timelines tie each illustration to its
 position in the viewport. The line from the workstation splits into the
 three colours of the shared editor. Other paths show the request for a
 second opinion, the service check and the steps to approve a specialist.
-Scrolling back reverses those paths. The IDE edits and deployment demo
-run on their own short timers once they enter view.
+Scrolling back reverses those paths. The shared motion module uses
+IntersectionObserver and page visibility to stop idle effects and timers
+outside the viewport and in hidden tabs.
 
 Keep text, anchors and controls outside scroll effects. Pause, reduced
 motion, disabled JavaScript and browsers without view timelines all keep
@@ -119,9 +123,12 @@ headers and cannot recover a particular visitor's old cache.
 
 - Use local Wrangler to review the homepage, `/apollo/` and a missing route.
   Check the network panel for first-party assets only and the console for CSP errors.
+- With the server running, use `python tests/motion.py http://localhost:8080/`
+  (substitute the local URL) to test idle playback, pause, the editor and
+  deployment cycles, manual selection and reduced motion in Chromium.
 - Open all eight atlas links with a keyboard and try each interactive example.
-  Check the menu on phone screens. Confirm motion stops at rest, offscreen,
-  on pause and in a background tab.
+  Check the menu on phone screens. Confirm motion continues at rest and stops
+  offscreen, on pause and in a background tab.
 - Scroll down and back across the workstation and editor. Check the line
   reverses under the same gestures and the page stays usable when paused.
 - Test reduced motion at startup and while the page is running. With WebGL
@@ -233,7 +240,7 @@ for a separately approved Worker deployment. Pages publishes directly from Git.
 - No inline scripts or styles: `_headers` sets a strict Content Security Policy, and anything inline is blocked.
 - Keep it from reading as machine-made: no small-caps eyebrows over headings, no "not X, it's Y" lines,
   no lists of three for rhythm, no stat strips, no gradient glows or glass panels. Say what the thing does.
-- Use motion only to explain a specific action or relationship. Stop at the end and support Pause and reduced motion. Keep scrolling native.
+- Use motion only to explain a specific action or relationship. Keep repeating highlights subtle, limit them to visible scenes and support Pause and reduced motion. Keep scrolling native.
 
 ## Third-party files
 

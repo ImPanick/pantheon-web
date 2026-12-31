@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 // An illustrated section through the Pantheon dome, viewed from its oculus.
 // The eight junctions follow the links in index.html. No usage or model data.
+import { still, sequence, watch } from "./motion.js?v=f8a3729adaf7";
+
 const host = document.querySelector("#scene");
-const toggle = document.querySelector("#motion");
-const motion = matchMedia("(prefers-reduced-motion: reduce)");
-let visible = false, paused = false, failed = false, loading = false;
+let playing = false, failed = false, loading = false;
 let view, frame = 0, timer = 0, last = 0, elapsed = 0, dirty = true;
 const pointer = { x: 0, y: 0 };
 let active = -1;
@@ -18,7 +18,6 @@ function stop() {
 function fallback() {
   stop();
   host.classList.remove("live");
-  toggle.hidden = motion.matches;
 }
 
 function fail() {
@@ -28,16 +27,16 @@ function fail() {
 
 function tick(now) {
   frame = 0;
-  if (last) elapsed += Math.min(0.1, (now - last) / 1000);
+  if (!playing || failed) return;
+  if (last) elapsed = (elapsed + (now - last) / 1000) % 30;
   last = now;
   if (dirty) view.resize();
   dirty = false;
   view.draw(elapsed);
   if (failed) return;
   host.classList.add("live");
-  toggle.hidden = false;
   // No polling offscreen or on pause. Budget up to 30fps, 20 on small screens.
-  if (!paused && elapsed < 4.6) {
+  if (playing) {
     const interval = host.clientWidth < 540 ? 50 : 1000 / 30;
     timer = setTimeout(() => {
       timer = 0;
@@ -47,9 +46,8 @@ function tick(now) {
 }
 
 async function sync() {
-  toggle.hidden = motion.matches;
-  if (failed || motion.matches) return fallback();
-  if (document.hidden || !visible) return stop();
+  if (failed) return fallback();
+  if (!playing) return stop();
   if (loading) return;
   if (!view) {
     loading = true;
@@ -70,36 +68,21 @@ async function sync() {
   if (!frame && !timer) frame = requestAnimationFrame(tick);
 }
 
-toggle.addEventListener("click", () => {
-  paused = !paused;
-  document.documentElement.classList.toggle("paused",paused);
-  if(!paused) elapsed=0;
-  toggle.setAttribute("aria-label", paused ? "Play motion" : "Pause motion");
-  toggle.classList.toggle("paused", paused);
-  stop();
-  sync();
-});
-motion.addEventListener("change", sync);
-document.addEventListener("visibilitychange", sync);
 new ResizeObserver(() => { dirty = true; sync(); }).observe(host);
 const map = host.parentElement;
 map.addEventListener("pointermove", e => {
-  if (!view || motion.matches || paused || e.pointerType !== "mouse") return;
+  if (!view || !playing || e.pointerType !== "mouse") return;
   const rect = map.getBoundingClientRect();
   pointer.x = (e.clientX - rect.left) / rect.width - .5;
   pointer.y = (e.clientY - rect.top) / rect.height - .5;
-  if(elapsed>=4.6) sync();
 });
-map.addEventListener("pointerleave", () => { pointer.x = pointer.y = 0; if(!paused) sync(); });
+map.addEventListener("pointerleave", () => { pointer.x = pointer.y = 0; });
 map.querySelectorAll("a").forEach((link, index) => {
-  for (const event of ["focus", "mouseenter"]) link.addEventListener(event, () => { active = index; if(!paused) sync(); });
-  for (const event of ["blur", "mouseleave"]) link.addEventListener(event, () => { active = -1; if(!paused) sync(); });
+  for (const event of ["focus", "mouseenter"]) link.addEventListener(event, () => { active = index; });
+  for (const event of ["blur", "mouseleave"]) link.addEventListener(event, () => { active = -1; });
 });
 function observe() {
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
-  }).observe(host);
+  watch(host, active => { playing = active; sync(); });
 }
 if ("requestIdleCallback" in window) requestIdleCallback(observe, { timeout: 1000 });
 else setTimeout(observe, 150);
@@ -237,14 +220,17 @@ function build(THREE, canvas, context) {
         void main(){
           vec3 p = position;
           float inner = 1. - smoothstep(98., 265., length(p.xy));
-          float a = .09 * sin(clock * .21) * inner;
+          float a = .11 * sin(clock * .20943951) * inner;
           p.xy = mat2(cos(a),sin(a),-sin(a),cos(a)) * p.xy;
           p.xy += p.z * tilt * .34;
-          float pulse = params.y < 0. ? 0. : smoothstep(.93, 1., fract(params.y - clock * .21));
+          // Six trips and one tilt per 30 s. The wave fades on both sides of its crest.
+          float phase = fract(params.y - clock * .2);
+          float pulse = params.y < 0. ? 0. : smoothstep(.89,.985,phase) * (1. - smoothstep(.985,1.,phase));
           float selected = float(params.z == route);
           vec3 c = mix(tint.rgb, vec3(1.,.72,.34), max(pulse, selected));
           vColor = vec4(c, tint.a * (1. + 3. * pulse + 2. * selected));
           if (params.x == 0.) vColor.a *= clamp(scale, .52, 1.45);
+          else if (params.y < 0.) vColor.a *= .94 + .28 * sin(position.x + clock * 1.04719755);
           gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
           gl_PointSize = max(1., params.x * scale * (1. + pulse * .8));
         }`,
@@ -266,9 +252,9 @@ function build(THREE, canvas, context) {
       uniforms.scale.value = width / 800;
     },
     draw(time) {
-      uniforms.clock.value = Math.min(time,4.6);
+      uniforms.clock.value = time;
       uniforms.route.value = active;
-      uniforms.tilt.value.lerp(pointer, time >= 4.6 ? 1 : .11);
+      uniforms.tilt.value.lerp(pointer, .11);
       renderer.render(scene, camera);
     },
   };
@@ -280,7 +266,7 @@ let sheet;
 for (const example of document.querySelectorAll(".demo figure")) {
   const button = example.querySelector("button");
   const image = example.querySelector("img");
-  const caption = example.querySelector("span");
+  const caption = example.querySelector("figcaption span");
   const start = [image.src, button.textContent, caption.textContent];
   caption.setAttribute("role", "status");
   let changed = false;
@@ -303,6 +289,7 @@ for (const example of document.querySelectorAll(".demo figure")) {
         [image.src, button.textContent, caption.textContent] = start;
       }
       changed = !changed;
+      example.classList.toggle("alternate", changed);
     } catch {
       button.hidden = true;
     } finally {
@@ -320,48 +307,44 @@ const writers=Array.from(figure.querySelectorAll(".writer"),(node,i)=>{
   const row=figure.querySelectorAll("text")[i+1];
   return { node,row,text:row.textContent,y:196+i*81 };
 });
-let progress=0, lastEdit=0, editing=0, inView=false;
+let editing = false;
 function edit(t) {
   writers.forEach(({node,row,text,y},i)=>{
     const u=Math.max(0,Math.min(1,(t-i*.17)/.66));
     const n=Math.round(text.length*u);
+    if (row.textContent.length === n) return;
     row.textContent=text.slice(0,n);
     node.setAttribute("transform","translate("+(125+n*15.6)+" "+y+")");
   });
 }
-function type(now) {
-  if(lastEdit)progress=Math.min(1,progress+Math.min(now-lastEdit,100)/3100);
-  lastEdit=now;
-  edit(progress);
-  if(progress<1)editing=requestAnimationFrame(type);
-  else {editing=0; replay.textContent="Replay edits";}
+function editState(busy) {
+  editing = busy;
+  const label = busy ? "Show final edit" : "Replay edits";
+  if (replay.textContent !== label) replay.textContent = label;
+  replay.hidden = still();
 }
-function updateEdits(){
-  cancelAnimationFrame(editing);
-  lastEdit=editing=0;
-  if(motion.matches||paused) {
-    progress=1;
-    edit(1);
-    replay.hidden=true;
-    return;
+function completed() {
+  editState(false);
+  edit(1);
+}
+const edits = sequence(figure.querySelector("svg"), 12000, time => {
+  if (time < 3100) {
+    editState(true);
+    edit(time / 3100);
+  } else if (time < 11000) {
+    completed();
+    return 11000 - time;
+  } else {
+    // Retract the example between takes, keeping each author on the same line.
+    editState(true);
+    edit((12000 - time) / 1000);
   }
-  replay.hidden=false;
-  if(inView && !document.hidden && progress<1){
-    replay.textContent="Show final edit";
-    editing=requestAnimationFrame(type);
-  } else replay.textContent="Replay edits";
-}
-new IntersectionObserver(([entry])=>{
-  inView=entry.isIntersecting&&entry.intersectionRatio>=.45;
-  updateEdits();
-},{threshold:[0,.45]}).observe(figure);
-document.addEventListener("visibilitychange",updateEdits);
-motion.addEventListener("change",updateEdits);
-toggle.addEventListener("click",updateEdits);
-replay.addEventListener("click",()=>{
-  progress=editing?1:0;
-  edit(progress);
-  updateEdits();
+}, completed);
+replay.addEventListener("click", () => {
+  if (editing) {
+    edits.hold();
+    completed();
+  } else edits.restart();
 });
 
 const allocation=document.querySelector(".allocation");

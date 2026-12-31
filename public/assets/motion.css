@@ -1,0 +1,106 @@
+/* SPDX-License-Identifier: MIT
+   Only visible artwork gets a clock. The underlying plates stay usable
+   without JavaScript and when the visitor prefers still illustrations. */
+#motion.docked {
+  position:fixed; z-index:4; width:44px; height:44px;
+  right:max(12px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom));
+  background:#080d17; border-color:#77849a; color:#fff4dc
+}
+#motion.docked:hover { color:#ffc064 }
+@media(max-width:900px) {
+  /* A tab at the edge keeps the installer navigation clear for touch. */
+  #motion.docked {
+    right:0; width:26px; border-radius:12px 0 0 12px; border-right:none
+  }
+  #motion.docked svg { width:18px }
+}
+.plate,.cluster { position:relative; display:block; min-width:0 }
+.plate>svg,.cluster>svg {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none
+}
+.signal,.cluster .small { display:none }
+@container(max-width:649px) {
+  .cluster .wide { display:none }
+  .cluster .small { display:block }
+}
+
+/* Positions refer to the matching 800 x 560 illustration. */
+.monitor { --x:62.75%; --y:50% }
+.alternate .monitor { --x:36.75%; --y:34.82%; --light:#80ceff }
+.pages { --x:50.75%; --y:45.54% }
+.specialists { --x:16%; --y:31% }
+.device { --x:17.2%; --y:47% }
+.workflow { --x:78.5%; --y:22% }
+.alternate .workflow { --y:67.7% }
+.endpoint { --x:49.4%; --y:69.6% }
+.plate { --light:#ffba53 }
+.triptych .plate { --light:#ae500e; mix-blend-mode:multiply }
+.lens-link { position:relative }
+
+@media(prefers-reduced-motion:no-preference) {
+  .playing:is(.plate,.lens,.lens-link)::after,.closing.playing::before {
+    content:""; position:absolute; pointer-events:none;
+    left:var(--x,50%); top:var(--y,50%); width:12%; aspect-ratio:1;
+    background:
+      radial-gradient(ellipse 3% 40%,#fffbe2,transparent),
+      radial-gradient(ellipse 40% 3%,#fffbe2,transparent),
+      radial-gradient(closest-side,#fffbe2 3%,var(--light,#ffc575) 11%,transparent 70%);
+    animation:glint 4.6s ease-in-out infinite both
+  }
+  .monitor.playing::after { animation-duration:3.8s }
+  .workflow.playing::after { animation-delay:2s; width:9% }
+  .specialists.playing::after { animation-delay:.9s }
+  .device.playing::after { animation-delay:1.6s }
+  /* The neutral glint stays on the rim. Only a real demo request gets a halo. */
+  .lens.playing::after,.lens-link.playing::after {
+    left:var(--rim,79%); top:30%; width:14%; --light:#94d6ff;
+    animation-duration:6s
+  }
+  .lens-link.playing::after { top:26% }
+  .lens.playing:has([src*="lens-needs"])::after { content:none }
+  .closing.playing::before {
+    top:auto; bottom:clamp(82px,11.2vw,191px); width:clamp(30px,4vw,75px);
+    z-index:1; animation-duration:6s
+  }
+  .plate.playing .signal, svg.playing .signal, .team canvas.playing~svg .signal {
+    display:block; fill:none; stroke:var(--light,#ffca72); stroke-linecap:round;
+    stroke-width:5; stroke-dasharray:4 106; pointer-events:none;
+    animation:travel 4.6s linear infinite both
+  }
+  .plate.playing .signal { stroke-width:7 }
+  .pages.playing .signal { animation-duration:3.8s }
+  .device.playing .signal { animation-delay:-1.7s }
+  .endpoint.playing .signal { animation-delay:-.9s }
+  .workflow.playing .signal { stroke:#fffbe2 }
+  .workflow.playing .failure,.alternate .workflow.playing .signal:not(.failure) { display:none }
+  .alternate .workflow.playing .failure { display:block }
+  svg.playing .question .signal,svg.playing .probe .signal { animation-duration:5s }
+  svg.playing :is(.question,.probe) .signal:nth-child(2) { animation-delay:-2.5s; stroke:#9adfff }
+  .constrained svg.playing .question,.infrastructure figure:not(.change) .plan { display:none }
+  .constrained svg.playing .reserved { animation:memory 4s ease-in-out infinite }
+  .change svg.playing .probe .plan { animation-delay:-1.4s }
+  .team canvas.playing~svg .signal { animation-duration:4.4s }
+  .team canvas.playing~svg .signal+path { animation-delay:-2.2s; stroke:#ffefbf }
+  .editing svg.playing .writer path { animation:caret 3.2s ease-in-out infinite }
+  .editing .playing .writer:nth-last-child(2) path { animation-delay:-2.1s }
+  .editing .playing .writer:last-child path { animation-delay:-1s }
+  .pipeline.playing svg { animation:role 8s ease-in-out infinite }
+  .pipeline.playing li:nth-child(2) svg { animation-delay:-6s }
+  .pipeline.playing li:nth-child(3) svg { animation-delay:-4s }
+  .pipeline.playing li:nth-child(4) svg { animation-delay:-2s }
+  #scene.playing:not(.live) img { animation:starlight 7s ease-in-out infinite }
+}
+@keyframes travel {
+  0% { stroke-dashoffset:5; opacity:0 }
+  7%,40% { opacity:1 }
+  50%,100% { stroke-dashoffset:-101; opacity:0 }
+}
+@keyframes glint {
+  0%,100% { transform:translate(-50%,-50%) scale(.45); opacity:.13 }
+  36% { transform:translate(-50%,-50%) scale(1.05); opacity:.86 }
+  68% { transform:translate(-50%,-50%) scale(.64); opacity:.28 }
+}
+@keyframes caret { 0%,100% { opacity:.72 } 42% { opacity:1; filter:drop-shadow(0 0 4px currentColor) } }
+@keyframes memory { 0%,100% { fill:#ffc066 } 50% { fill:#ffe6a8 } }
+@keyframes role { 0%,28%,100% { color:#84410e } 14% { color:#bd641b; transform:translateY(-3px) } }
+@keyframes starlight { 0%,100% { opacity:.87 } 50% { opacity:1 } }

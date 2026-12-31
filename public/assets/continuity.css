@@ -49,14 +49,14 @@
       .station figure,.flow figure,.paths,.apollo-band,.hero,.closing,
       .infrastructure figure,.allocation,.triptych,.pipeline { view-timeline:--art block }
       .hero #scene { animation:recede linear both; animation-timeline:--art; animation-range:exit 0% exit 82% }
-      .station img,.flow img,.paths img,.apollo-band img,.closing::after {
+      .station .plate,.flow .plate,.paths .plate,.apollo-band img,.closing::after {
         animation:arrive ease-out both;
         animation-timeline:--art;
         animation-range:entry 0% cover 49%
       }
-      .station img { transform-origin:48% 74% }
-      .flow img { animation-name:branch; transform-origin:12% 50% }
-      .paths img { animation-name:balance }
+      .station .plate { transform-origin:48% 74% }
+      .flow .plate { animation-name:branch; transform-origin:12% 50% }
+      .paths .plate { animation-name:balance }
       .apollo-band img { animation-name:rise; animation-range:entry 0% cover 42% }
       .closing::after { animation-name:home; animation-range:entry 0% entry 88% }
       .editing svg {
@@ -70,14 +70,14 @@
         animation-timeline:--leaf;
         animation-range:entry 0% cover 38%
       }
-      .triptych img {
+      .triptych .plate {
         animation:lay-out ease-out both;
         animation-timeline:--art;
         animation-range:entry 0% cover 35%;
         --lean:-9deg; --shift:14%
       }
-      #agents img { --lean:0deg; --shift:0%; animation-range:entry 3% cover 39% }
-      #phone img { --lean:9deg; --shift:-14%; animation-range:entry 6% cover 43% }
+      #agents .plate { --lean:0deg; --shift:0%; animation-range:entry 3% cover 39% }
+      #phone .plate { --lean:9deg; --shift:-14%; animation-range:entry 6% cover 43% }
       .exchange { display:block }
       .exchange path,.health {
         display:block; stroke-dasharray:3 104;
@@ -98,12 +98,12 @@
     @media(max-width:900px) {
       html.js:not(.paused) {
         .triptych article,.pipeline li { view-timeline:--item block }
-        .triptych :is(#agents,#documents,#phone) img {
+        .triptych :is(#agents,#documents,#phone) .plate {
           animation-timeline:--item; animation-range:entry 0% cover 28%;
           --shift:0%; --lean:6deg
         }
         .pipeline li:nth-child(n)::before { animation-timeline:--item; animation-range:entry 0% cover 24% }
-        .paths img { animation-range:entry 0% cover 28% }
+        .paths .plate { animation-range:entry 0% cover 28% }
         .hero #scene { animation-range:exit 40% exit 98% }
         .handoff { height:94px }
         .handoff svg,.transfer svg { width:124%; margin-left:-12% }

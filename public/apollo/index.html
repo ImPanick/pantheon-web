@@ -18,9 +18,11 @@
 <meta property="og:image" content="https://getpantheon.ai/assets/img/lens-idle.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/Marcellus-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1a073db8fbf2">
+<link rel="stylesheet" href="../assets/site.css?v=29bbad538a97">
 <link rel="stylesheet" href="apollo.css?v=c0f40bac92fe">
 <link rel="stylesheet" href="lens.css?v=b1ac1b8d282d">
+<link rel="stylesheet" href="../assets/motion.css?v=7c87f11b41c9">
+<script type="module" src="../assets/motion.js?v=f8a3729adaf7"></script>
 <script type="module" src="apollo.js?v=e6befe238d25"></script>
 </head>
 <body>
@@ -32,6 +34,7 @@
     <a href="../#apollo">← Back to overview</a>
   </div>
 </header>
+<button id="motion" class="docked" aria-label="Pause motion" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M5 4h3v12H5zM12 4h3v12h-3z"/><path class="play" d="M5 3v14l12-7z"/></svg></button>
 <main id="main">
   <div class="intro night">
     <div class="wrap">
@@ -102,8 +105,8 @@
       <h2 id="s-screens">What you can use today</h2>
       <p>On the main branch, you can pick a specialist yourself. Save project decisions in the Brain to keep them handy when you switch models.</p>
       <div class="today night">
-        <a href="../#agents"><img src="../assets/img/specialists.webp" loading="lazy" width="1000" height="700" alt="">Pick a specialist →</a>
-        <a href="../#models"><img src="../assets/img/endpoint.webp" loading="lazy" width="1000" height="700" alt="">Connect a model →</a>
+        <a href="../#agents"><span class="plate specialists"><img src="../assets/img/specialists.webp" loading="lazy" width="1000" height="700" alt=""><svg aria-hidden="true" viewBox="0 0 800 560"><path class="signal" pathLength="100" d="M321 245 Q232 223 169 192"/></svg></span>Pick a specialist →</a>
+        <a href="../#models"><span class="plate endpoint"><img src="../assets/img/endpoint.webp" loading="lazy" width="1000" height="700" alt=""><svg aria-hidden="true" viewBox="0 0 800 560"><path class="signal" pathLength="100" d="M395 390 C343 393 236 281 202 226"/></svg></span>Connect a model →</a>
       </div>
       <div class="hero-actions" id="s-get">
         <a class="btn btn-sun" href="../#install">Install Pantheon</a>
