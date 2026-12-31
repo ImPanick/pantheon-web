@@ -76,6 +76,16 @@ def controls(page):
     button.click()
     expect(image).to_have_js_property("src", original)
 
+    launch = page.locator("#apollo .try-request")
+    launch.click()
+    page.locator("#orb").evaluate("img => img.decode()")
+    page.locator(".show-request").click()
+    expect(page.locator("#request.guided")).to_be_focused()
+    page.keyboard.press("Escape")
+    expect(launch).to_be_focused()
+    expect(launch).to_have_attribute("aria-expanded", "false")
+    expect(page.locator("#orb")).to_have_attribute("src", re.compile(r"lens-needs\.webp$"))
+
 
 def reload_page(browser, url, server=None, release=None, broken=False):
     page = browser.new_page()
@@ -113,7 +123,7 @@ def reload_page(browser, url, server=None, release=None, broken=False):
         else:
             controls(page)
             assert not errors, errors
-            print(f"PASS {url} ordinary reload, installation tabs, workstation handoff")
+            print(f"PASS {url} ordinary reload, installation tabs, workstation handoff, Apollo guide")
     finally:
         page.close()
 

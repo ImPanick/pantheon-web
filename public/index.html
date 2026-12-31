@@ -22,6 +22,8 @@
 <link rel="preload" href="assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=ae5dfd153ce2">
 <link rel="stylesheet" href="assets/continuity.css?v=76f0b32db3d4">
+<link rel="stylesheet" href="apollo/lens.css?v=b1ac1b8d282d">
+<script type="module" src="apollo/apollo.js?v=e6befe238d25"></script>
 <script src="assets/site.js?v=49ecf442d6f0" defer></script>
 <script type="module" src="assets/hero.js?v=1642b62b91d7"></script>
 <script type="module" src="assets/topology.js?v=b3625aeab863"></script>
@@ -293,12 +295,13 @@
           </g>
           <g font-family="Geist,sans-serif" font-size="22" fill="#c1dcff">
             <text x="59" y="127">Store</text><text x="59" y="198">Web VM</text><text x="59" y="256">Host</text>
-            <text x="397" y="42" fill="#ffc366">Apollo</text>
+            <text x="464" y="76" fill="#ffc366">Apollo</text>
             <text x="360" y="174">Vault login</text>
             <text x="371" y="308" fill="#ffc366">Host access</text>
           </g>
           <path class="health" d="M433 68H187" fill="none" stroke="#fff0c2" pathLength="100" stroke-width="7" stroke-linecap="round"/>
           <g fill="#ffc062"><circle cx="187" cy="68" r="6"/><circle cx="434" cy="135" r="6"/><circle cx="332" cy="264" r="6"/></g>
+          <image href="assets/img/lens-idle.webp" x="406" y="41" width="54" height="54"/>
         </svg>
         <figcaption class="bench">
           <button type="button" hidden>Show a change plan</button>
@@ -375,12 +378,29 @@
   </section>
   <section class="night apollo-band" id="apollo" aria-labelledby="apollo-heading">
     <div class="wrap">
-      <img src="assets/img/apollo.webp" alt="" width="1000" height="700" loading="lazy">
+      <div class="lens-stage">
+        <div class="lens-control">
+          <span class="lens">
+            <img id="orb" src="assets/img/lens-idle.webp" alt="Apollo’s amber lens with a four-point star" width="560" height="560" loading="lazy">
+            <span class="halo" aria-hidden="true"></span>
+          </span>
+          <button type="button" class="try-request" aria-expanded="false" aria-controls="request-guide" hidden>Try a request</button>
+        </div>
+        <div id="request-guide" hidden>
+          <button type="button" class="show-request" aria-controls="request">Show exact action →</button>
+          <button type="button" class="dismiss">Dismiss</button>
+        </div>
+      </div>
       <div>
         <h2 id="apollo-heading">Give <em>Apollo</em> a project.</h2>
-        <p>Ask for release notes by Friday. Apollo can put one agent on the draft and another on review. If they need your call on a breaking change, you’ll see the question in the same conversation.</p>
-        <a class="textlink" href="apollo/">Explore Apollo in the dev build →</a>
-        <p class="scope">Apollo isn’t in the main install yet.</p>
+        <p>Ask for release notes by Friday. Apollo can put one agent on the draft and another on review. When they need your input, the orb points you to the question.</p>
+        <div id="request" tabindex="-1" role="group" aria-labelledby="request-title" aria-describedby="request-question">
+          <strong id="request-title">Release notes · Example question</strong>
+          <span id="request-question">“The API change could break an integration. Should I lead with it or put it in the migration guide?”</span>
+          <button type="button" class="dismiss" hidden>Dismiss guide</button>
+        </div>
+        <a class="textlink" href="apollo/">Meet Apollo →</a>
+        <p class="scope">Preview of Pantheon’s upcoming companion. Apollo isn’t in the main install yet.</p>
       </div>
     </div>
   </section>

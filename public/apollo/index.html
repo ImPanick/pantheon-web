@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meet Apollo · Pantheon dev build</title>
+<title>Meet Apollo · Pantheon companion preview</title>
 
 <meta name="description" content="See how Apollo coordinates agents and brings decisions back to you in the Pantheon dev build.">
 <meta name="theme-color" content="#0b1020">
@@ -12,14 +12,15 @@
 <link rel="icon" href="../assets/img/pantheon-app-icon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Pantheon">
-<meta property="og:title" content="Meet Apollo · Pantheon dev build">
+<meta property="og:title" content="Meet Apollo · Pantheon companion preview">
 <meta property="og:description" content="How Apollo coordinates your agents in Pantheon.">
 <meta property="og:url" content="https://getpantheon.ai/apollo/">
-<meta property="og:image" content="https://getpantheon.ai/assets/img/apollo.webp">
+<meta property="og:image" content="https://getpantheon.ai/assets/img/lens-idle.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/site.css?v=ae5dfd153ce2">
-<link rel="stylesheet" href="apollo.css?v=31bddd8c4791">
-<script type="module" src="apollo.js?v=7cf5296fda05"></script>
+<link rel="stylesheet" href="apollo.css?v=9ee1a65b2208">
+<link rel="stylesheet" href="lens.css?v=b1ac1b8d282d">
+<script type="module" src="apollo.js?v=e6befe238d25"></script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M5.18 12A11 11 0 0 1 26.82 12L25.74 12L16 7.82L6.26 12ZM16 10L30 16L2 16ZM4 18L28 18L28 20L4 20ZM5 20L8 20L8 26L5 26ZM11.33 20L14.33 20L14.33 26L11.33 26ZM17.67 20L20.67 20L20.67 26L17.67 26ZM24 20L27 20L27 26L24 26ZM2 26L30 26L30 28L2 28Z"/></symbol></svg>
@@ -36,9 +37,12 @@
       <div class="apollo-intro">
         <h1>Meet <em>Apollo.</em></h1>
       <p>Give Apollo a goal. It coordinates the agents working on it and comes back to you when they need a decision.</p>
-      <p class="status">Available on the dev branch. The main install doesn’t include Apollo yet.</p>
+      <p class="status">Apollo is in development. Preview the upcoming companion here.</p>
       </div>
-      <img src="../assets/img/apollo.webp" alt="A golden sun held together by blue orbital paths" width="1000" height="700">
+      <a href="#orb-cap" class="lens-link">
+        <img src="../assets/img/lens-idle.webp" alt="Apollo’s amber lens with a four-point star" width="560" height="560">
+        Try the orb ↓
+      </a>
     </div>
   </div>
   <article class="wrap">
@@ -66,15 +70,30 @@
     </section>
     <section id="orb-cap">
       <h2>Reading the orb</h2>
-      <p>The orb changes as Apollo works. Pick a state below to see how it looks when Apollo needs you.</p>
-      <div class="states">
-        <canvas id="orb" width="1000" height="700" aria-hidden="true"></canvas>
-        <div class="moods" role="group" aria-label="Illustrate an Apollo state">
+      <p>An amber exclamation mark means an agent needs your input. Apollo can point you to the original question. Dismissing the guide leaves that question open.</p>
+      <div class="states night">
+        <div class="lens-control">
+          <span class="lens">
+            <img id="orb" src="../assets/img/lens-idle.webp" alt="Apollo’s amber lens with a four-point star" width="560" height="560">
+            <span class="halo" aria-hidden="true"></span>
+          </span>
+          <button type="button" class="try-request" aria-expanded="false" aria-controls="request-guide" hidden>Try a request</button>
+        </div>
+        <div id="request-guide" hidden>
+          <button type="button" class="show-request" aria-controls="request">Show exact action →</button>
+          <button type="button" class="dismiss">Dismiss</button>
+        </div>
+        <div class="moods" hidden role="group" aria-label="Illustrate an Apollo state">
           <button type="button" data-mood="idle" aria-pressed="true">Idle</button>
           <button type="button" data-mood="listening" aria-pressed="false">Listening</button>
           <button type="button" data-mood="thinking" aria-pressed="false">Thinking</button>
           <button type="button" data-mood="speaking" aria-pressed="false">Speaking</button>
           <button type="button" data-mood="needs" aria-pressed="false">Needs you</button>
+        </div>
+        <div id="request" tabindex="-1" role="group" aria-labelledby="request-title" aria-describedby="request-question">
+          <strong id="request-title">Release notes · Example question</strong>
+          <span id="request-question">“The API change could break an integration. Should I lead with it or put it in the migration guide?”</span>
+          <button type="button" class="dismiss" hidden>Dismiss guide</button>
         </div>
       </div>
     </section>

@@ -13,19 +13,16 @@ dt { color:var(--accent); min-width:110px }
 dd { color:var(--muted); margin:0; flex:1 1 270px }
 .hero-actions { justify-content:center; gap:24px; flex-wrap:wrap }
 .textlink { margin:0 }
-.states { display:none }
-.js .states { margin-top:30px; padding:48px 12px 24px; background:#06080e; border-radius:12px; display:grid; justify-items:center; gap:44px }
+.states { display:grid; justify-items:center; margin-top:28px; padding:24px; border-radius:12px; gap:18px }
 .moods { display:flex; justify-content:center; gap:8px; flex-wrap:wrap }
-.moods button { padding:7px 10px; font-size:15px; color:#dbe0eb; border:1px solid #565861; border-radius:5px }
+.moods button { min-height:44px; padding:7px 10px; font-size:15px; color:#dbe0eb; border:1px solid #565861; border-radius:5px }
 .moods [aria-pressed=true] { color:#121217; background:#ffc56b }
-#orb { width:min(100%,390px); height:auto }
 .intro .wrap,.today { display:grid; grid-template-columns:1fr 1fr; align-items:center }
 .intro h1 { font-size:clamp(66px,8vw,110px) }
 .today { margin-block:32px; padding:24px; gap:24px; border-radius:12px; text-align:center }
 .today a { color:var(--accent) }
-.js .states { gap:14px; padding:12px 16px 28px }
 @media (max-width:800px) {
   .intro .wrap,.today { grid-template-columns:1fr }
-  .intro .wrap img { width:min(100%,400px); margin:auto }
+  .intro .wrap { gap:32px }
 }
 @media(max-width:380px) { .nav .wrap { font-size:13px } }
