@@ -64,7 +64,9 @@ h3 { font-size:clamp(22px,1.85vw,27px); line-height:1.22; letter-spacing:-.01em 
 .btn-sun:hover { background:#ffd28e; color:#161108 }
 .hero { overflow:clip; border-bottom:1px solid var(--line) }
 .hero .wrap { display:grid; grid-template-columns:43% 57%; align-items:center; padding:clamp(12px,2vw,32px) 0 }
-.copy { position:relative; z-index:1; padding:60px 0 }
+.copy { position:relative; z-index:1; padding:34px 0 }
+.release { display:inline-block; margin-bottom:20px; padding:5px 13px; border:1px solid #634b30; border-radius:999px; color:#fff2dc; font-size:14px; font-weight:500; line-height:1.45 }
+.release span { color:var(--accent) }
 h1 { font-size:clamp(54px,6.5vw,96px); line-height:1.055; letter-spacing:-.026em }
 .copy>p:first-of-type { margin:28px 0 32px; font-size:clamp(18px,1.4vw,21px); line-height:1.55; max-width:445px; text-wrap:pretty }
 .fine,.caption { font-size:14px; margin-top:18px }
@@ -131,7 +133,8 @@ footer .brand { margin-right:auto }
   .js #links:not(.open) { display:none }
   .hero .wrap { grid-template-columns:1fr; justify-items:center; text-align:center; padding:0 0 24px }
   .hero-actions { justify-content:center }
-  .copy { padding:52px 0 0 }
+  .copy { padding:28px 0 0 }
+  .release { margin-bottom:16px }
   h1 { font-size:clamp(50px,12vw,86px) }
   .copy>p:first-of-type { max-width:490px; margin:22px auto 26px }
   .map { width:min(100%,640px); margin:10px auto 0 }
@@ -154,6 +157,7 @@ footer .brand { margin-right:auto }
   #tasks-heading { font-size:clamp(26px,8.15vw,44px) }
   .hero-actions { gap:8px; flex-wrap:wrap }
   .hero-actions .btn { font-size:14px; min-height:48px; padding:0 11px; gap:6px }
+  .copy .hero-actions .btn { padding-inline:9px }
   .copy>p:first-of-type { font-size:17px; line-height:1.5 }
   .fine { font-size:13px; margin-top:15px }
   .map { width:106%; --size:28px; margin:22px -3% 0 }
@@ -232,6 +236,7 @@ dd { color:var(--muted); text-wrap:pretty }
 .closing .btn { display:inline-flex }
 @media(min-width:901px) and (max-width:1160px) {
   .hero-actions { flex-wrap:wrap }
+  .copy .hero-actions .btn { padding-inline:clamp(8px,5vw - 37px,18px); gap:6px }
   #links { gap:14px }
   .spread figcaption { font-size:14px; gap:12px }
   .trust aside { grid-template-columns:20% 1fr auto }
